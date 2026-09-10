@@ -71,18 +71,18 @@ export const EVENTS: EventInstance[] = [
   {
     kind: "bike",
     id: "bike-2027",
-    start: new Date("2027-08-28T00:00:00Z"),
-    end: new Date("2027-08-30T23:59:59Z"),
+    start: new Date("2027-08-27T00:00:00Z"),
+    end: new Date("2027-08-29T23:59:59Z"),
     title: "Bike 2 Basic",
     subtitle: "Nature · Love · Fellowship",
     href: "/bike-2-basic",
-    dateLabel: "Late August 2027",
+    dateLabel: "Aug 27–29, 2027",
     season: "Summer",
     location: "Trysil",
     gradient:
       "linear-gradient(135deg, #5BA8B0 0%, #E87A3E 68%, #D94A3D 100%)",
     metaColor: "var(--color-cream)",
-    heroImage: "/design/b2b-flyer-2026.png",
+    heroImage: "/design/b2b-flyer-2027.png",
     heroFocal: "center 45%",
     cta: "View the route",
     tagline: "Ride through the Norwegian summer",
@@ -131,4 +131,18 @@ export function getUpcomingEvents(now: Date = new Date()): {
     EVENTS[0];
 
   return { primary, secondary };
+}
+
+/**
+ * Pick the soonest Bike 2 Basic instance whose end date is still in the
+ * future (falls back to the most recent past one if everything is over,
+ * so the page keeps rendering sensibly year-round).
+ */
+export function getCurrentBikeEvent(now: Date = new Date()): EventInstance {
+  const nowMs = now.getTime();
+  const bikes = EVENTS.filter((e) => e.kind === "bike").sort(
+    (a, b) => a.start.getTime() - b.start.getTime(),
+  );
+  const upcoming = bikes.find((e) => e.end.getTime() >= nowMs);
+  return upcoming ?? bikes[bikes.length - 1];
 }

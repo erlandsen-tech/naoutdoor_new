@@ -1,8 +1,23 @@
 import Link from "next/link";
 import Image from "next/image";
+import { notFound } from "next/navigation";
 import ClickableFlyer from "@/components/ClickableFlyer";
+import { routing, type Locale } from "@/i18n/routing";
+import { setRequestLocale } from "next-intl/server";
+import { getCurrentBikeEvent } from "@/lib/events";
 
-export default function Bike2Basic() {
+export default async function Bike2Basic({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!routing.locales.includes(locale as Locale)) notFound();
+  setRequestLocale(locale);
+
+  const bike = getCurrentBikeEvent();
+  const heroAlt = `Bike 2 Basic ${bike.dateLabel} — Trysil`;
+
   return (
     <div className="flex flex-1 flex-col">
       {/* Hero */}
@@ -11,7 +26,7 @@ export default function Bike2Basic() {
         style={{ minHeight: "clamp(340px, 52svh, 520px)" }}
       >
         <Image
-          src="/design/b2b-flyer-2026.png"
+          src={bike.heroImage}
           alt=""
           fill
           priority
@@ -31,7 +46,7 @@ export default function Bike2Basic() {
             className="label mb-3"
             style={{ fontSize: "11px", letterSpacing: "0.3em", opacity: 0.9 }}
           >
-            Summer · Trysil · Aug 28–30, 2026
+            Summer · Trysil · {bike.dateLabel}
           </div>
           <h1
             className="display"
@@ -45,7 +60,7 @@ export default function Bike2Basic() {
             Bike 2 Basic
           </h1>
           <p
-            className="mx-auto mt-3 italic opacity-95"
+            className="mx-auto mt-3 max-w-lg italic opacity-95"
             style={{
               fontFamily: "var(--font-fraunces), serif",
               fontSize: "var(--fs-body)",
@@ -81,8 +96,8 @@ export default function Bike2Basic() {
 
         <div className="mt-10 md:mt-14">
           <ClickableFlyer
-            src="/design/b2b-flyer-2026.png"
-            alt="Bike 2 Basic 2026 — Trysil, August 28–30"
+            src={bike.heroImage}
+            alt={heroAlt}
             maxWidth="680px"
           />
         </div>
