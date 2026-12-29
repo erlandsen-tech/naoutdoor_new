@@ -74,7 +74,7 @@ Pages with long-form text (pamphlets, meeting formats) opt into the `TextSizeCon
 
 - TypeScript is strict; no `any`. Define explicit prop interfaces.
 - Tailwind utilities for styling. Global CSS only in `src/app/globals.css` (theme tokens) or `src/app/pamflets.css` (pamphlet-only). Don't add new global stylesheets.
-- Design tokens (colors `cream`/`espresso`/`cream`/`espresso`/`sunset`/`teal`/`gold-line`, fluid `--fs-*` sizes, `--shadow-card`, `--tabbar-h`) are defined in `globals.css` — prefer them over magic values.
+- Design tokens (colors `cream`/`espresso`/`sunset`/`sunset-deep`/`coral`/`teal`/`gold-line`, fluid `--fs-*` sizes, `--shadow-card`, `--tabbar-h`) are defined in `globals.css` — prefer them over magic values.
 - `next/image` for images with explicit `width`/`height`. Static assets in `public/` referenced by absolute path.
 - Keep client-component surface area small. Most pages should be async server components calling `setRequestLocale(locale)` and `getTranslations({ locale, namespace })`.
 - Small text on light backgrounds uses `text-sunset-deep`; `sunset` is too light to read there.
