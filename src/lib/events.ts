@@ -1,3 +1,6 @@
+import { BCP47 } from "@/lib/seo";
+import type { Locale } from "@/i18n/routing";
+
 export type EventKind = "ski" | "bike";
 
 export type EventInstance = {
@@ -6,10 +9,9 @@ export type EventInstance = {
   start: Date; // ISO-midnight UTC
   end: Date; // inclusive last day, midnight UTC
   title: string;
-  subtitle: string;
   href: string;
-  dateLabel: string;
-  season: "Winter" | "Summer";
+  /** exact days not announced yet: show month and year only */
+  datesTbc?: boolean;
   location: string;
   /** CSS linear-gradient for the event card background */
   gradient: string;
@@ -19,9 +21,6 @@ export type EventInstance = {
   heroImage: string;
   /** focal point for hero image (object-position) */
   heroFocal: string;
-  cta: string;
-  /** a short italic tagline used in the hero eyebrow, e.g. "21 years running" */
-  tagline?: string;
 };
 
 /**
@@ -36,18 +35,13 @@ export const EVENTS: EventInstance[] = [
     start: new Date("2026-08-28T00:00:00Z"),
     end: new Date("2026-08-30T23:59:59Z"),
     title: "Bike 2 Basic",
-    subtitle: "Nature · Love · Fellowship",
     href: "/bike-2-basic",
-    dateLabel: "Aug 28–30, 2026",
-    season: "Summer",
     location: "Trysil",
     gradient:
       "linear-gradient(135deg, #5BA8B0 0%, #E87A3E 68%, #D94A3D 100%)",
     metaColor: "var(--color-cream)",
     heroImage: "/design/b2b-flyer-2026.png",
     heroFocal: "center 45%",
-    cta: "View the route",
-    tagline: "Ride through the Norwegian summer",
   },
   {
     kind: "ski",
@@ -55,18 +49,13 @@ export const EVENTS: EventInstance[] = [
     start: new Date("2027-03-08T00:00:00Z"),
     end: new Date("2027-03-13T23:59:59Z"),
     title: "Ski & Recovery",
-    subtitle: "Norway's longest-running annual NA event",
     href: "/ski-and-recovery",
-    dateLabel: "Mar 8–13, 2027",
-    season: "Winter",
     location: "Trysil",
     gradient:
       "linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)",
     metaColor: "var(--color-gold-line)",
     heroImage: "/design/aurora-trysil.jpg",
     heroFocal: "center center",
-    cta: "View the program",
-    tagline: "21 years running",
   },
   {
     kind: "bike",
@@ -74,37 +63,28 @@ export const EVENTS: EventInstance[] = [
     start: new Date("2027-08-27T00:00:00Z"),
     end: new Date("2027-08-29T23:59:59Z"),
     title: "Bike 2 Basic",
-    subtitle: "Nature · Love · Fellowship",
     href: "/bike-2-basic",
-    dateLabel: "Aug 27–29, 2027",
-    season: "Summer",
     location: "Trysil",
     gradient:
       "linear-gradient(135deg, #5BA8B0 0%, #E87A3E 68%, #D94A3D 100%)",
     metaColor: "var(--color-cream)",
     heroImage: "/design/b2b-flyer-2027.png",
     heroFocal: "center 45%",
-    cta: "View the route",
-    tagline: "Ride through the Norwegian summer",
   },
   {
     kind: "ski",
     id: "ski-2028",
     start: new Date("2028-03-06T00:00:00Z"),
     end: new Date("2028-03-11T23:59:59Z"),
+    datesTbc: true,
     title: "Ski & Recovery",
-    subtitle: "Norway's longest-running annual NA event",
     href: "/ski-and-recovery",
-    dateLabel: "March 2028",
-    season: "Winter",
     location: "Trysil",
     gradient:
       "linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)",
     metaColor: "var(--color-gold-line)",
     heroImage: "/design/aurora-trysil.jpg",
     heroFocal: "center center",
-    cta: "View the program",
-    tagline: "21 years running",
   },
 ];
 
@@ -145,4 +125,18 @@ export function getCurrentBikeEvent(now: Date = new Date()): EventInstance {
   );
   const upcoming = bikes.find((e) => e.end.getTime() >= nowMs);
   return upcoming ?? bikes[bikes.length - 1];
+}
+
+/** Event dates in the visitor's language, e.g. "8.–13. mars 2027". */
+export function formatEventDates(event: EventInstance, locale: Locale): string {
+  const format = new Intl.DateTimeFormat(BCP47[locale], {
+    ...(event.datesTbc
+      ? { month: "long" as const }
+      : { day: "numeric" as const, month: "short" as const }),
+    year: "numeric",
+    timeZone: "UTC",
+  });
+  return event.datesTbc
+    ? format.format(event.start)
+    : format.formatRange(event.start, event.end);
 }

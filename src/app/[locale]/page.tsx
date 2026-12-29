@@ -3,11 +3,25 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
-import { getUpcomingEvents, type EventInstance } from "@/lib/events";
+import {
+  formatEventDates,
+  getUpcomingEvents,
+  type EventInstance,
+} from "@/lib/events";
+import { pageMetadata } from "@/lib/seo";
 
 // Revalidate hourly so the "next up" event stays accurate as dates roll over
 // without needing a redeploy.
 export const revalidate = 3600;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  return pageMetadata({ locale, route: "" });
+}
 
 export default async function Home({
   params,
@@ -18,12 +32,22 @@ export default async function Home({
   if (!routing.locales.includes(locale as Locale)) notFound();
   setRequestLocale(locale);
 
-  const [t, tNav] = await Promise.all([
+  const [t, tNav, tEvents, tSki, tBike] = await Promise.all([
     getTranslations({ locale, namespace: "home" }),
     getTranslations({ locale, namespace: "nav" }),
+    getTranslations({ locale, namespace: "events" }),
+    getTranslations({ locale, namespace: "ski" }),
+    getTranslations({ locale, namespace: "bike" }),
   ]);
 
   const { primary, secondary } = getUpcomingEvents();
+  const cardText = (event: EventInstance) => ({
+    dates: formatEventDates(event, locale as Locale),
+    season: tEvents(event.kind === "ski" ? "winter" : "summer"),
+    subtitle:
+      event.kind === "ski" ? tSki("heroTagline") : tBike("heroTagline"),
+    cta: tEvents(event.kind === "ski" ? "skiCta" : "bikeCta"),
+  });
 
   return (
     <div className="flex flex-1 flex-col">
@@ -106,7 +130,11 @@ export default async function Home({
           >
             {t("heroAndRecovery")}
           </h2>
-          <NextUpStrip event={primary} nextLabel={t("nextUp")} />
+          <NextUpStrip
+            title={primary.title}
+            dates={formatEventDates(primary, locale as Locale)}
+            nextLabel={t("nextUp")}
+          />
         </div>
       </section>
 
@@ -114,8 +142,12 @@ export default async function Home({
       <section className="mx-auto w-full max-w-5xl px-4 pt-7 sm:px-6 md:pt-12">
         <h2 className="visually-hidden">{t("eventsSectionHidden")}</h2>
         <div className="grid gap-4 md:grid-cols-3 md:gap-6">
-          <EventCard event={primary} featured nextUpLabel={t("nextUp")} />
-          <EventCard event={secondary} nextUpLabel={t("nextUp")} />
+          <EventCard
+            event={primary}
+            text={cardText(primary)}
+            nextUpLabel={t("nextUp")}
+          />
+          <EventCard event={secondary} text={cardText(secondary)} />
           <PracticalCard
             eyebrow={t("practicalEyebrow")}
             title={t("practicalTitle")}
@@ -128,7 +160,7 @@ export default async function Home({
       {/* ── About ─────────────────────────────────────────────── */}
       <section className="mx-auto mt-10 w-full max-w-2xl px-6 text-center md:mt-16">
         <div
-          className="label mb-3 text-sunset"
+          className="label mb-3 text-sunset-deep"
           style={{ fontSize: "11px", letterSpacing: "0.28em" }}
         >
           {t("aboutEyebrow")}
@@ -179,10 +211,12 @@ export default async function Home({
 }
 
 function NextUpStrip({
-  event,
+  title,
+  dates,
   nextLabel,
 }: {
-  event: EventInstance;
+  title: string;
+  dates: string;
   nextLabel: string;
 }) {
   return (
@@ -193,7 +227,7 @@ function NextUpStrip({
         letterSpacing: "0.22em",
       }}
     >
-      ─── {nextLabel}:&nbsp;{event.title}&nbsp;·&nbsp;{event.dateLabel}&nbsp;───
+      ─── {nextLabel}:&nbsp;{title}&nbsp;·&nbsp;{dates}&nbsp;───
     </div>
   );
 }
@@ -263,12 +297,13 @@ function PracticalCard({
 
 function EventCard({
   event,
-  featured = false,
+  text,
   nextUpLabel,
 }: {
   event: EventInstance;
-  featured?: boolean;
-  nextUpLabel: string;
+  text: { dates: string; season: string; subtitle: string; cta: string };
+  /** set on the next upcoming event only */
+  nextUpLabel?: string;
 }) {
   return (
     <Link
@@ -276,26 +311,23 @@ function EventCard({
       className="group relative block overflow-hidden rounded-xl text-cream shadow-[var(--shadow-card)] transition-transform hover:-translate-y-0.5 hover:shadow-xl"
       style={{ background: event.gradient, padding: "22px 20px 20px" }}
     >
-      <span
-        className="label absolute right-4 top-[14px]"
-        style={{
-          color: event.metaColor,
-          fontSize: "10px",
-          letterSpacing: "0.18em",
-        }}
-      >
-        {event.dateLabel}
-      </span>
-      <div
-        className="label opacity-80"
-        style={{
-          fontSize: "11px",
-          letterSpacing: "0.3em",
-          marginBottom: "4px",
-        }}
-      >
-        {featured ? `${nextUpLabel} · ` : ""}
-        {event.season} · {event.location}
+      <div className="label flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <span
+          className="opacity-80"
+          style={{ fontSize: "11px", letterSpacing: "0.2em" }}
+        >
+          {nextUpLabel ? `${nextUpLabel} · ` : ""}
+          {text.season} · {event.location}
+        </span>
+        <span
+          style={{
+            color: event.metaColor,
+            fontSize: "11px",
+            letterSpacing: "0.12em",
+          }}
+        >
+          {text.dates}
+        </span>
       </div>
       <div
         className="display pt-4 md:pt-6"
@@ -316,13 +348,13 @@ function EventCard({
           lineHeight: "1.4",
         }}
       >
-        {event.subtitle}
+        {text.subtitle}
       </div>
       <div
         className="label mt-4 flex items-center gap-2 transition-transform group-hover:gap-3"
         style={{ fontSize: "12px", letterSpacing: "0.14em" }}
       >
-        <span>{event.cta}</span>
+        <span>{text.cta}</span>
         <span aria-hidden>→</span>
       </div>
     </Link>

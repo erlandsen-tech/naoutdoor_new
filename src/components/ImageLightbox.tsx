@@ -1,6 +1,8 @@
 "use client";
+
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 interface ImageLightboxProps {
   src: string;
@@ -8,40 +10,72 @@ interface ImageLightboxProps {
   onClose: () => void;
 }
 
+const MIN_SCALE = 1;
+const MAX_SCALE = 4;
+const STEP = 0.2;
+
+function clampScale(scale: number): number {
+  return Math.min(MAX_SCALE, Math.max(MIN_SCALE, Number(scale.toFixed(2))));
+}
+
+const BUTTON_CLASS =
+  "px-3 py-1 rounded bg-white/10 hover:bg-white/20 border border-white/30 text-sm";
+
+/**
+ * Fullscreen image viewer on a native modal <dialog>: the browser keeps focus
+ * inside and handles Escape.
+ */
 export default function ImageLightbox({ src, alt, onClose }: ImageLightboxProps) {
-  const [scale, setScale] = useState<number>(1);
-  const [translate, setTranslate] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
-  const draggingRef = useRef<{ active: boolean; startX: number; startY: number; baseX: number; baseY: number }>({
-    active: false,
-    startX: 0,
-    startY: 0,
-    baseX: 0,
-    baseY: 0,
-  });
+  const t = useTranslations("common");
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [scale, setScale] = useState(MIN_SCALE);
+  const [translate, setTranslate] = useState({ x: 0, y: 0 });
+  const dragRef = useRef({ active: false, startX: 0, startY: 0, baseX: 0, baseY: 0 });
+
+  function zoomBy(delta: number) {
+    setScale((s) => clampScale(s + delta));
+  }
+
+  function resetView() {
+    setScale(MIN_SCALE);
+    setTranslate({ x: 0, y: 0 });
+  }
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-      if (e.key === "+" || e.key === "=") setScale((s) => Math.min(4, Number((s + 0.2).toFixed(2))));
-      if (e.key === "-" || e.key === "_") setScale((s) => Math.max(1, Number((s - 0.2).toFixed(2))));
-      if (e.key.toLowerCase() === "0") resetView();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const opener = document.activeElement;
+    dialog.showModal();
 
-  function onWheel(e: React.WheelEvent) {
-    e.preventDefault();
-    const delta = e.deltaY > 0 ? -0.2 : 0.2;
-    setScale((s) => {
-      const next = Math.max(1, Math.min(4, Number((s + delta).toFixed(2))));
-      return next;
-    });
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    root.style.overflow = "hidden";
+
+    // React's onWheel is passive and cannot stop the page from scrolling.
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      zoomBy(e.deltaY > 0 ? -STEP : STEP);
+    };
+    dialog.addEventListener("wheel", onWheel, { passive: false });
+
+    return () => {
+      dialog.removeEventListener("wheel", onWheel);
+      root.style.overflow = previousOverflow;
+      dialog.close();
+      // The dialog is already out of the DOM here, so restore focus by hand.
+      if (opener instanceof HTMLElement) opener.focus();
+    };
+  }, []);
+
+  function onKeyDown(e: React.KeyboardEvent) {
+    if (e.key === "+" || e.key === "=") zoomBy(STEP);
+    if (e.key === "-" || e.key === "_") zoomBy(-STEP);
+    if (e.key === "0") resetView();
   }
 
   function startDrag(e: React.MouseEvent | React.TouchEvent) {
-    const point = "touches" in e ? e.touches[0] : (e as React.MouseEvent);
-    draggingRef.current = {
+    const point = "touches" in e ? e.touches[0] : e;
+    dragRef.current = {
       active: true,
       startX: point.clientX,
       startY: point.clientY,
@@ -51,99 +85,77 @@ export default function ImageLightbox({ src, alt, onClose }: ImageLightboxProps)
   }
 
   function onMove(e: React.MouseEvent | React.TouchEvent) {
-    if (!draggingRef.current.active || scale === 1) return;
-    const point = "touches" in e ? e.touches[0] : (e as React.MouseEvent);
-    const dx = point.clientX - draggingRef.current.startX;
-    const dy = point.clientY - draggingRef.current.startY;
-    setTranslate({ x: draggingRef.current.baseX + dx, y: draggingRef.current.baseY + dy });
+    const drag = dragRef.current;
+    if (!drag.active || scale === MIN_SCALE) return;
+    const point = "touches" in e ? e.touches[0] : e;
+    setTranslate({
+      x: drag.baseX + point.clientX - drag.startX,
+      y: drag.baseY + point.clientY - drag.startY,
+    });
   }
 
   function endDrag() {
-    draggingRef.current.active = false;
+    dragRef.current.active = false;
   }
 
-  function zoomIn() {
-    setScale((s) => Math.min(4, Number((s + 0.2).toFixed(2))));
-  }
-
-  function zoomOut() {
-    setScale((s) => Math.max(1, Number((s - 0.2).toFixed(2))));
-  }
-
-  function resetView() {
-    setScale(1);
-    setTranslate({ x: 0, y: 0 });
-  }
+  // At 1x there is nothing to pan, so always show the image centered.
+  const offset = scale === MIN_SCALE ? { x: 0, y: 0 } : translate;
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={`${alt} fullscreen`}
-      className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
+    <dialog
+      ref={dialogRef}
+      aria-label={alt}
+      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-black/90 p-4 text-white open:flex open:items-center open:justify-center"
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
       onClick={onClose}
-      onWheel={onWheel}
+      onKeyDown={onKeyDown}
     >
-      {/* Toolbar */}
-      <div className="absolute top-3 right-3 flex gap-2 text-white">
+      <div
+        className="absolute right-3 top-3 z-10 flex flex-wrap justify-end gap-2"
+        onClick={(e) => e.stopPropagation()}
+      >
         <a
           href={src}
           target="_blank"
           rel="noopener noreferrer"
-          className="px-3 py-1 rounded bg-white/10 hover:bg-white/20 border border-white/30 text-sm"
-          onClick={(e) => e.stopPropagation()}
+          className={BUTTON_CLASS}
         >
-          Open original
+          {t("openOriginal")}
         </a>
         <button
           type="button"
-          aria-label="Zoom out"
-          className="px-3 py-1 rounded bg-white/10 hover:bg-white/20 border border-white/30 text-sm"
-          onClick={(e) => {
-            e.stopPropagation();
-            zoomOut();
-          }}
+          aria-label={t("zoomOut")}
+          className={BUTTON_CLASS}
+          onClick={() => zoomBy(-STEP)}
         >
           −
         </button>
         <button
           type="button"
-          aria-label="Reset zoom"
-          className="px-3 py-1 rounded bg-white/10 hover:bg-white/20 border border-white/30 text-sm"
-          onClick={(e) => {
-            e.stopPropagation();
-            resetView();
-          }}
+          aria-label={t("resetZoom")}
+          className={BUTTON_CLASS}
+          onClick={resetView}
         >
-          100%
+          {Math.round(scale * 100)}%
         </button>
         <button
           type="button"
-          aria-label="Zoom in"
-          className="px-3 py-1 rounded bg-white/10 hover:bg-white/20 border border-white/30 text-sm"
-          onClick={(e) => {
-            e.stopPropagation();
-            zoomIn();
-          }}
+          aria-label={t("zoomIn")}
+          className={BUTTON_CLASS}
+          onClick={() => zoomBy(STEP)}
         >
           +
         </button>
-        <button
-          type="button"
-          aria-label="Close fullscreen"
-          onClick={(e) => {
-            e.stopPropagation();
-            onClose();
-          }}
-          className="px-3 py-1 rounded bg-white/10 hover:bg-white/20 border border-white/30 text-sm"
-        >
-          Close
+        <button type="button" className={BUTTON_CLASS} onClick={onClose}>
+          {t("close")}
         </button>
       </div>
 
-      {/* Image stage */}
       <div
-        className="relative w-auto h-[85vh] max-w-[95vw] overflow-hidden cursor-grab active:cursor-grabbing"
+        className="relative h-[85vh] w-auto max-w-[95vw] cursor-grab touch-none overflow-hidden active:cursor-grabbing"
         onMouseDown={startDrag}
         onTouchStart={startDrag}
         onMouseMove={onMove}
@@ -154,7 +166,10 @@ export default function ImageLightbox({ src, alt, onClose }: ImageLightboxProps)
         onClick={(e) => e.stopPropagation()}
       >
         <div
-          style={{ transform: `translate3d(${translate.x}px, ${translate.y}px, 0) scale(${scale})`, transformOrigin: "center center" }}
+          style={{
+            transform: `translate3d(${offset.x}px, ${offset.y}px, 0) scale(${scale})`,
+            transformOrigin: "center center",
+          }}
           className="transition-transform will-change-transform"
         >
           <Image
@@ -162,14 +177,12 @@ export default function ImageLightbox({ src, alt, onClose }: ImageLightboxProps)
             alt={alt}
             width={1600}
             height={1200}
-            className="w-auto h-[85vh] max-w-none object-contain select-none"
+            className="h-[85vh] w-auto max-w-[95vw] select-none object-contain"
             draggable={false}
             priority
           />
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }
-
-

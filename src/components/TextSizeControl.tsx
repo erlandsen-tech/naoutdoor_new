@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 
 const SCALE_STEPS = [0.9, 1.0, 1.15, 1.3, 1.5, 1.75, 2.0] as const;
 const DEFAULT_INDEX = 1;
@@ -26,6 +27,7 @@ function readStoredIndex(): number {
 }
 
 export default function TextSizeControl() {
+  const t = useTranslations("common");
   const [index, setIndex] = useState(DEFAULT_INDEX);
 
   useEffect(() => {
@@ -53,13 +55,13 @@ export default function TextSizeControl() {
     <div
       className="flex items-center gap-0.5 rounded-full border border-espresso/15 bg-white/70 px-1 py-1 backdrop-blur-md shadow-[0_2px_8px_rgba(31,22,17,0.05)]"
       role="group"
-      aria-label="Text size"
+      aria-label={t("textSize")}
     >
       <button
         type="button"
         onClick={() => update(index - 1)}
         disabled={atMin}
-        aria-label="Decrease text size"
+        aria-label={t("textSmaller")}
         className="flex h-7 w-7 items-center justify-center rounded-full text-espresso transition-colors hover:bg-espresso/5 disabled:cursor-not-allowed disabled:opacity-30 sm:h-8 sm:w-8"
         style={{
           fontFamily: "var(--font-fraunces), serif",
@@ -80,7 +82,7 @@ export default function TextSizeControl() {
         type="button"
         onClick={() => update(index + 1)}
         disabled={atMax}
-        aria-label="Increase text size"
+        aria-label={t("textLarger")}
         className="flex h-7 w-7 items-center justify-center rounded-full text-espresso transition-colors hover:bg-espresso/5 disabled:cursor-not-allowed disabled:opacity-30 sm:h-8 sm:w-8"
         style={{
           fontFamily: "var(--font-fraunces), serif",

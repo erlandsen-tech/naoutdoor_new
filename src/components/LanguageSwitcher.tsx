@@ -145,7 +145,7 @@ export default function LanguageSwitcher() {
                     {t(l)}
                   </span>
                   {active && (
-                    <span aria-hidden className="text-sunset text-[12px]">
+                    <span aria-hidden className="text-sunset-deep text-[12px]">
                       ●
                     </span>
                   )}

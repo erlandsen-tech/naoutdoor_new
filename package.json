@@ -12,13 +12,11 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "focus-trap-react": "^12.0.0",
     "lucide-react": "^1.8.0",
-    "next": "15.3.3",
-    "next-intl": "^4.9.1",
+    "next": "^15.5.31",
+    "next-intl": "^4.17.5",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "react-remove-scroll": "^2.7.2"
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
@@ -27,8 +25,13 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "15.3.3",
+    "eslint-config-next": "^15.5.31",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "^8.5.23"
+    }
   }
 }

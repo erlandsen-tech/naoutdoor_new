@@ -1,10 +1,31 @@
-import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { Link } from "@/i18n/navigation";
 import ClickableFlyer from "@/components/ClickableFlyer";
 import { routing, type Locale } from "@/i18n/routing";
-import { setRequestLocale } from "next-intl/server";
-import { getCurrentBikeEvent } from "@/lib/events";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { formatEventDates, getCurrentBikeEvent } from "@/lib/events";
+import { pageMetadata } from "@/lib/seo";
+
+// Refresh hourly so the dates move to the next event without a redeploy.
+export const revalidate = 3600;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!routing.locales.includes(locale as Locale)) return {};
+  const t = await getTranslations({ locale, namespace: "bike" });
+  const dates = formatEventDates(getCurrentBikeEvent(), locale as Locale);
+  return pageMetadata({
+    locale,
+    route: "/bike-2-basic",
+    title: "Bike 2 Basic",
+    description: `Trysil · ${dates}. ${t("programCard.body")}`,
+  });
+}
 
 export default async function Bike2Basic({
   params,
@@ -15,8 +36,13 @@ export default async function Bike2Basic({
   if (!routing.locales.includes(locale as Locale)) notFound();
   setRequestLocale(locale);
 
+  const [t, tEvents] = await Promise.all([
+    getTranslations({ locale, namespace: "bike" }),
+    getTranslations({ locale, namespace: "events" }),
+  ]);
   const bike = getCurrentBikeEvent();
-  const heroAlt = `Bike 2 Basic ${bike.dateLabel} — Trysil`;
+  const dates = formatEventDates(bike, locale as Locale);
+  const heroAlt = `Bike 2 Basic · ${dates} · Trysil`;
 
   return (
     <div className="flex flex-1 flex-col">
@@ -46,7 +72,7 @@ export default async function Bike2Basic({
             className="label mb-3"
             style={{ fontSize: "11px", letterSpacing: "0.3em", opacity: 0.9 }}
           >
-            Summer · Trysil · {bike.dateLabel}
+            {tEvents("summer")} · Trysil · {dates}
           </div>
           <h1
             className="display"
@@ -67,7 +93,7 @@ export default async function Bike2Basic({
               lineHeight: "1.5",
             }}
           >
-            Nature · Love · Fellowship
+            {t("heroTagline")}
           </p>
         </div>
       </section>
@@ -76,21 +102,24 @@ export default async function Bike2Basic({
         <div className="grid gap-4 md:grid-cols-3 md:gap-6">
           <SubPageCard
             href="/bike-2-basic/program"
-            eyebrow="Schedule"
-            title="View the program"
-            body="Meetings, rides, and gatherings across the August weekend."
+            eyebrow={t("programCard.eyebrow")}
+            title={t("programCard.title")}
+            body={t("programCard.body")}
+            openLabel={t("openCta")}
           />
           <SubPageCard
             href="/bike-2-basic/bike-trail-map"
-            eyebrow="On two wheels"
-            title="Bike trail map"
-            body="The official route from Trysil through the Norwegian forests."
+            eyebrow={t("trailMapCard.eyebrow")}
+            title={t("trailMapCard.title")}
+            body={t("trailMapCard.body")}
+            openLabel={t("openCta")}
           />
           <SubPageCard
             href="/bike-2-basic/hiking-map"
-            eyebrow="On foot"
-            title="Hiking map"
-            body="Trails around Trysil for when you want to stretch your legs."
+            eyebrow={t("hikingMapCard.eyebrow")}
+            title={t("hikingMapCard.title")}
+            body={t("hikingMapCard.body")}
+            openLabel={t("openCta")}
           />
         </div>
 
@@ -111,11 +140,13 @@ function SubPageCard({
   eyebrow,
   title,
   body,
+  openLabel,
 }: {
   href: string;
   eyebrow: string;
   title: string;
   body: string;
+  openLabel: string;
 }) {
   return (
     <Link
@@ -123,7 +154,7 @@ function SubPageCard({
       className="group block rounded-[12px] border border-espresso/10 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-espresso/30 hover:shadow-[var(--shadow-card)]"
     >
       <div
-        className="label text-sunset"
+        className="label text-sunset-deep"
         style={{ fontSize: "10px", letterSpacing: "0.22em", marginBottom: "6px" }}
       >
         {eyebrow}
@@ -153,7 +184,7 @@ function SubPageCard({
         className="label mt-4 flex items-center gap-2 text-espresso transition-transform group-hover:gap-3"
         style={{ fontSize: "11px", letterSpacing: "0.18em" }}
       >
-        <span>Open</span>
+        <span>{openLabel}</span>
         <span aria-hidden>→</span>
       </div>
     </Link>

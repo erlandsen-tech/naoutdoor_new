@@ -6,25 +6,6 @@ import { routing, type Locale } from "@/i18n/routing";
 import Layout from "@/components/Layout";
 import HtmlLangSetter from "@/components/HtmlLangSetter";
 
-const SITE_URL = "https://naoutdoor.org";
-
-// BCP-47 locale tags used in hreflang and openGraph. Map internal ISO-639-1
-// codes to the region-qualified forms search engines prefer.
-const BCP47: Record<Locale, string> = {
-  en: "en",
-  nb: "nb-NO",
-  sv: "sv-SE",
-  da: "da-DK",
-  nl: "nl-NL",
-  de: "de-DE",
-  fr: "fr-FR",
-  fi: "fi-FI",
-};
-
-function localePath(locale: Locale): string {
-  return locale === routing.defaultLocale ? "" : `/${locale}`;
-}
-
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
@@ -37,11 +18,9 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!routing.locales.includes(locale as Locale)) return {};
 
+  // Title defaults only. Canonical, hreflang and Open Graph are per page: see
+  // pageMetadata() in src/lib/seo.ts.
   const t = await getTranslations({ locale, namespace: "meta" });
-
-  const languages = Object.fromEntries(
-    routing.locales.map((l) => [BCP47[l], `${localePath(l)}/`]),
-  );
 
   return {
     title: {
@@ -49,29 +28,6 @@ export async function generateMetadata({
       template: t("titleTemplate"),
     },
     description: t("description"),
-    alternates: {
-      canonical: `${localePath(locale as Locale)}/`,
-      languages: {
-        ...languages,
-        "x-default": "/",
-      },
-    },
-    openGraph: {
-      title: t("ogTitle"),
-      description: t("ogDescription"),
-      url: `${SITE_URL}${localePath(locale as Locale)}`,
-      siteName: "NA Outdoor",
-      type: "website",
-      locale: BCP47[locale as Locale].replace("-", "_"),
-      alternateLocale: routing.locales
-        .filter((l) => l !== locale)
-        .map((l) => BCP47[l].replace("-", "_")),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: t("ogTitle"),
-      description: t("ogDescription"),
-    },
   };
 }
 
@@ -93,7 +49,13 @@ export default async function LocaleLayout({
   // locales — without the props it caches the initial server-resolved locale
   // and never refreshes, which is why nav and switcher reverted to the old
   // locale when clicking around.
-  const messages = await getMessages();
+  // Long-form texts are only rendered on the server, so they stay out of the
+  // client bundle.
+  const messages = Object.fromEntries(
+    Object.entries(await getMessages()).filter(
+      ([namespace]) => namespace !== "pamphlets" && namespace !== "meetings",
+    ),
+  );
 
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>

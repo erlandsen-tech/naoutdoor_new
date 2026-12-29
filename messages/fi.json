@@ -24,7 +24,9 @@
     "readings": "Kirjallisuus",
     "readingsShort": "Kirj.",
     "donate": "Lahjoita",
-    "donateShort": "Lahj."
+    "donateShort": "Lahj.",
+    "practical": "Käytännön tietoa",
+    "mailingAddress": "Postiosoite"
   },
   "home": {
     "heroEyebrow": "Nimettömät Narkomaanit · Trysil, Norja",
@@ -75,8 +77,7 @@
     "contactCard": {
       "eyebrow": "Kysymykset",
       "title": "Ota yhteyttä",
-      "body": "Kysymykset pyörävuokrauksesta, majoituksesta ja vastaavista hoituvat parhaiten Facebook-sivumme kautta. Muut kysymykset:",
-      "facebookLabel": "Facebook-sivumme"
+      "body": "Kysyttävää pyörävuokrauksesta, majoituksesta tai muusta? Lähetä meille sähköpostia:"
     }
   },
   "readings": {
@@ -111,6 +112,83 @@
     "copied": "Kopioitu",
     "copyFailed": "Kopiointi epäonnistui",
     "copiedToClipboard": "Kopioitu leikepöydälle",
-    "couldNotCopy": "Kopiointi ei onnistunut"
+    "couldNotCopy": "Kopiointi ei onnistunut",
+    "tapToZoom": "Zoomaa napauttamalla",
+    "openFullscreen": "Avaa koko näytössä: {name}",
+    "openOriginal": "Avaa alkuperäinen",
+    "zoomIn": "Lähennä",
+    "zoomOut": "Loitonna",
+    "resetZoom": "Palauta zoomaus",
+    "close": "Sulje",
+    "textSize": "Tekstin koko",
+    "textSmaller": "Pienennä tekstiä",
+    "textLarger": "Suurenna tekstiä"
+  },
+  "events": {
+    "winter": "Talvi",
+    "summer": "Kesä",
+    "skiCta": "Katso ohjelma",
+    "bikeCta": "Katso reitti"
+  },
+  "bike": {
+    "heroTagline": "Luonto · Rakkaus · Toveruus",
+    "openCta": "Avaa",
+    "programCard": {
+      "eyebrow": "Ohjelma",
+      "title": "Katso ohjelma",
+      "body": "Kokouksia, pyöräilyä ja yhdessäoloa elokuun viikonloppuna."
+    },
+    "trailMapCard": {
+      "eyebrow": "Pyörällä",
+      "title": "Pyöräilykartta",
+      "body": "Virallinen reitti Trysilistä Norjan metsien halki."
+    },
+    "hikingMapCard": {
+      "eyebrow": "Jalan",
+      "title": "Vaelluskartta",
+      "body": "Polkuja Trysilin ympäristössä, kun haluat oikoa jalkojasi."
+    }
+  },
+  "donate": {
+    "eyebrow": "7. perinne",
+    "title": "Lahjoita",
+    "fastest": "Nopein · Norja",
+    "sendTo": "Lähetä numeroon",
+    "tapToCopy": "Kopioi numero napauttamalla",
+    "addNote": "Lisää viesti:",
+    "otherWays": "Muut tavat",
+    "bankNorway": "Tilisiirto · Norja",
+    "account": "Tili",
+    "iban": "IBAN · Kansainvälinen",
+    "swish": "Swish · Ruotsi",
+    "cash": "Käteinen",
+    "cashBody": "Lahjoita paikan päällä kokouksissa.",
+    "quote": "Jokaisen NA-ryhmän tulisi olla täysin omavarainen ja torjua ulkopuoliset avustukset."
+  },
+  "program": {
+    "label": "Ohjelma",
+    "skiTitle": "Ski & Recovery -ohjelma",
+    "bikeTitle": "Viikonloppu toveruutta ja tekemistä Trysilissä",
+    "preliminary": "Alustava ohjelma. Ajat voivat muuttua.",
+    "everyDay": "Joka päivä",
+    "lunchMeeting": "Lounaskokous",
+    "naMeeting": "NA-kokous",
+    "sauna": "Sauna ja avanto",
+    "campfire": "Nuotiokokous",
+    "bbqLunch": "Grillilounas",
+    "eveningMeeting": "Iltakokous",
+    "morningMeeting": "Aamukokous",
+    "cycling": "Pyöräilyä alamäki- ja polkupuistossa",
+    "bbq": "Grillausta",
+    "campfireSpeaker": "Nuotiokokous ja speaker",
+    "theme": "Teema: {theme}",
+    "themeWelcome": "Tervetuloa",
+    "themeBasicText": "Perusteksti-opiskelu",
+    "themeSpirituality": "Hengellisyys",
+    "lunchPlace": "Knettsetran takana, rinteiden 35 ja 31 risteyksessä",
+    "t3Place": "T3-hissin ala-asemalla",
+    "price": "100 NOK / henkilö",
+    "booking": "Varaukset:",
+    "poster": "Ohjelmajuliste"
   }
 }

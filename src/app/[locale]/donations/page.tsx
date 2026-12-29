@@ -1,9 +1,39 @@
-"use client";
-
-import { useState } from "react";
 import Image from "next/image";
+import { notFound } from "next/navigation";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { routing, type Locale } from "@/i18n/routing";
+import CopyButton from "@/components/CopyButton";
+import { pageMetadata } from "@/lib/seo";
 
-export default function DonationsPage() {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "donate" });
+  return pageMetadata({
+    locale,
+    route: "/donations",
+    title: t("title"),
+    description: t("quote"),
+  });
+}
+
+export default async function DonationsPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!routing.locales.includes(locale as Locale)) notFound();
+  setRequestLocale(locale);
+
+  const [t, tNav] = await Promise.all([
+    getTranslations({ locale, namespace: "donate" }),
+    getTranslations({ locale, namespace: "nav" }),
+  ]);
+
   return (
     <div className="flex flex-1 flex-col">
       {/* ── Header band ────────────────────────────── */}
@@ -18,7 +48,7 @@ export default function DonationsPage() {
             className="label text-cream/70"
             style={{ fontSize: "11px", letterSpacing: "0.28em", marginBottom: "8px" }}
           >
-            7th Tradition
+            {t("eyebrow")}
           </div>
           <h1
             className="display"
@@ -29,7 +59,7 @@ export default function DonationsPage() {
               margin: 0,
             }}
           >
-            Donate.
+            {t("title")}.
           </h1>
           <p
             className="mt-3 max-w-xl italic text-cream/90"
@@ -39,8 +69,7 @@ export default function DonationsPage() {
               lineHeight: "1.5",
             }}
           >
-            Every NA group ought to be fully self-supporting, declining outside
-            contributions.
+            {t("quote")}
           </p>
         </div>
       </section>
@@ -62,7 +91,7 @@ export default function DonationsPage() {
               className="label opacity-95"
               style={{ fontSize: "11px", letterSpacing: "0.2em" }}
             >
-              Fastest · Norway
+              {t("fastest")}
             </div>
             <Image
               src="/design/pay-with-vipps.png"
@@ -70,7 +99,6 @@ export default function DonationsPage() {
               width={100}
               height={28}
               className="h-7 w-auto"
-              style={{ filter: "brightness(0) invert(1)" }}
             />
           </div>
 
@@ -82,7 +110,7 @@ export default function DonationsPage() {
               marginBottom: "4px",
             }}
           >
-            Send to number
+            {t("sendTo")}
           </div>
           <div
             className="label"
@@ -96,7 +124,7 @@ export default function DonationsPage() {
             520065
           </div>
 
-          <CopyButton value="520065" label="Tap to copy number" dark />
+          <CopyButton value="520065" label={t("tapToCopy")} dark />
 
           <div
             className="mt-4 italic opacity-95"
@@ -105,7 +133,7 @@ export default function DonationsPage() {
               fontSize: "var(--fs-body-s)",
             }}
           >
-            Add a note:{" "}
+            {t("addNote")}{" "}
             <span className="font-bold not-italic">
               &ldquo;NA Outdoor donation&rdquo;
             </span>
@@ -119,10 +147,10 @@ export default function DonationsPage() {
         >
           <div className="h-px flex-1 bg-espresso/15" />
           <span
-            className="label text-espresso/55"
+            className="label text-espresso/70"
             style={{ fontSize: "10.5px", letterSpacing: "0.2em" }}
           >
-            Other ways
+            {t("otherWays")}
           </span>
           <div className="h-px flex-1 bg-espresso/15" />
         </div>
@@ -130,19 +158,24 @@ export default function DonationsPage() {
         {/* ── Secondary methods ────────────────────── */}
         <div className="flex flex-col gap-3 md:grid md:grid-cols-2 md:gap-4">
           <SecondaryCard
-            label="Bank transfer · Norway"
+            label={t("bankNorway")}
             value="1506 0727 772"
-            sub="Konto · Anonyme Narkomane"
+            sub={`${t("account")} · Anonyme Narkomane`}
           />
           <SecondaryCard
-            label="IBAN · International"
+            label={t("iban")}
             value="NO52 1506 0727 772"
             sub="DNB SWIFT: DNBANOKKXXX"
+          />
+          <SecondaryCard
+            label={t("swish")}
+            value="+47 917 74 143"
+            sub="NA Outdoor"
           />
 
           {/* Cash card */}
           <div
-            className="flex items-center gap-4 rounded-[12px] border-[1.5px] border-dashed border-espresso/20 md:col-span-2"
+            className="flex items-center gap-4 rounded-[12px] border-[1.5px] border-dashed border-espresso/20"
             style={{ padding: "18px" }}
           >
             <div
@@ -154,10 +187,10 @@ export default function DonationsPage() {
             </div>
             <div className="flex-1">
               <div
-                className="label text-espresso/55"
+                className="label text-espresso/70"
                 style={{ fontSize: "10px", letterSpacing: "0.22em" }}
               >
-                Cash
+                {t("cash")}
               </div>
               <div
                 className="mt-1"
@@ -167,7 +200,7 @@ export default function DonationsPage() {
                   lineHeight: "1.4",
                 }}
               >
-                Contribute at meetings in person.
+                {t("cashBody")}
               </div>
             </div>
           </div>
@@ -176,10 +209,10 @@ export default function DonationsPage() {
         {/* ── Mailing address ──────────────────────── */}
         <div className="mt-8 md:mt-10">
           <div
-            className="label text-espresso/55"
+            className="label text-espresso/70"
             style={{ fontSize: "10px", letterSpacing: "0.22em", marginBottom: "8px" }}
           >
-            Mailing address
+            {tNav("mailingAddress")}
           </div>
           <address
             className="not-italic italic text-ink"
@@ -215,7 +248,7 @@ function SecondaryCard({
       style={{ padding: "16px 18px" }}
     >
       <div
-        className="label text-espresso/55"
+        className="label text-espresso/70"
         style={{ fontSize: "10px", letterSpacing: "0.22em" }}
       >
         {label}
@@ -245,86 +278,5 @@ function SecondaryCard({
         </div>
       )}
     </div>
-  );
-}
-
-function CopyButton({
-  value,
-  label = "Copy",
-  dark = false,
-  compact = false,
-}: {
-  value: string;
-  label?: string;
-  dark?: boolean;
-  compact?: boolean;
-}) {
-  const [status, setStatus] = useState<"idle" | "ok" | "err">("idle");
-  async function onCopy() {
-    try {
-      await navigator.clipboard.writeText(value);
-      setStatus("ok");
-    } catch {
-      setStatus("err");
-    }
-    setTimeout(() => setStatus("idle"), 1800);
-  }
-
-  if (compact) {
-    const bg =
-      status === "ok"
-        ? "#16a34a"
-        : status === "err"
-          ? "#b91c1c"
-          : "var(--color-espresso)";
-    return (
-      <button
-        type="button"
-        onClick={onCopy}
-        aria-label={`Copy ${value}`}
-        className="label cursor-pointer rounded-[8px] text-cream transition-colors"
-        style={{
-          padding: "8px 14px",
-          minWidth: "76px",
-          fontSize: "12px",
-          letterSpacing: "0.14em",
-          background: bg,
-        }}
-      >
-        {status === "ok" ? "Copied" : status === "err" ? "Error" : "Copy"}
-      </button>
-    );
-  }
-
-  return (
-    <button
-      type="button"
-      onClick={onCopy}
-      aria-label={`Copy ${value}`}
-      className="label mt-3 flex w-full cursor-pointer items-center justify-center gap-2 rounded-[10px] transition-colors"
-      style={{
-        padding: "12px 14px",
-        border: dark
-          ? "1.5px solid rgba(255,255,255,0.35)"
-          : "1.5px solid var(--color-espresso)",
-        background:
-          status === "ok"
-            ? "rgba(22,163,74,0.9)"
-            : dark
-              ? "rgba(255,255,255,0.15)"
-              : "transparent",
-        color: dark ? "#fff" : "var(--color-espresso)",
-        fontSize: "12px",
-        letterSpacing: "0.16em",
-      }}
-    >
-      <span>
-        {status === "ok"
-          ? "Copied to clipboard"
-          : status === "err"
-            ? "Couldn't copy"
-            : label}
-      </span>
-    </button>
   );
 }

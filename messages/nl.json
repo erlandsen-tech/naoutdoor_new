@@ -24,7 +24,9 @@
     "readings": "Literatuur",
     "readingsShort": "Lit.",
     "donate": "Doneren",
-    "donateShort": "Doneren"
+    "donateShort": "Doneren",
+    "practical": "Praktische info",
+    "mailingAddress": "Postadres"
   },
   "home": {
     "heroEyebrow": "Narcotics Anonymous · Trysil, Noorwegen",
@@ -75,8 +77,7 @@
     "contactCard": {
       "eyebrow": "Vragen",
       "title": "Neem contact op",
-      "body": "Vragen over fietsverhuur, accommodatie en dergelijke kun je het beste stellen op onze Facebook-pagina. Andere vragen:",
-      "facebookLabel": "Onze Facebook-pagina"
+      "body": "Vragen over fietsverhuur, accommodatie of iets anders? Stuur ons een e-mail:"
     }
   },
   "readings": {
@@ -111,6 +112,83 @@
     "copied": "Gekopieerd",
     "copyFailed": "Kopiëren mislukt",
     "copiedToClipboard": "Naar klembord gekopieerd",
-    "couldNotCopy": "Kopiëren mislukt"
+    "couldNotCopy": "Kopiëren mislukt",
+    "tapToZoom": "Tik om te zoomen",
+    "openFullscreen": "Volledig scherm openen: {name}",
+    "openOriginal": "Origineel openen",
+    "zoomIn": "Inzoomen",
+    "zoomOut": "Uitzoomen",
+    "resetZoom": "Zoom herstellen",
+    "close": "Sluiten",
+    "textSize": "Tekstgrootte",
+    "textSmaller": "Kleinere tekst",
+    "textLarger": "Grotere tekst"
+  },
+  "events": {
+    "winter": "Winter",
+    "summer": "Zomer",
+    "skiCta": "Bekijk het programma",
+    "bikeCta": "Bekijk de route"
+  },
+  "bike": {
+    "heroTagline": "Natuur · Liefde · Verbondenheid",
+    "openCta": "Openen",
+    "programCard": {
+      "eyebrow": "Programma",
+      "title": "Bekijk het programma",
+      "body": "Meetings, fietstochten en samenzijn tijdens het augustusweekend."
+    },
+    "trailMapCard": {
+      "eyebrow": "Op twee wielen",
+      "title": "Fietskaart",
+      "body": "De officiële route vanuit Trysil door de Noorse bossen."
+    },
+    "hikingMapCard": {
+      "eyebrow": "Te voet",
+      "title": "Wandelkaart",
+      "body": "Paden rond Trysil voor wie de benen wil strekken."
+    }
+  },
+  "donate": {
+    "eyebrow": "7e Traditie",
+    "title": "Doneren",
+    "fastest": "Snelst · Noorwegen",
+    "sendTo": "Stuur naar nummer",
+    "tapToCopy": "Tik om het nummer te kopiëren",
+    "addNote": "Voeg een bericht toe:",
+    "otherWays": "Andere manieren",
+    "bankNorway": "Overschrijving · Noorwegen",
+    "account": "Rekening",
+    "iban": "IBAN · Internationaal",
+    "swish": "Swish · Zweden",
+    "cash": "Contant",
+    "cashBody": "Draag bij tijdens de meetings.",
+    "quote": "Iedere NA-groep behoort geheel in eigen behoeften te voorzien en bijdragen van buitenaf af te wijzen."
+  },
+  "program": {
+    "label": "Programma",
+    "skiTitle": "Programma van Ski & Recovery",
+    "bikeTitle": "Een weekend vol verbondenheid en activiteiten in Trysil",
+    "preliminary": "Voorlopig programma. Tijden kunnen wijzigen.",
+    "everyDay": "Elke dag",
+    "lunchMeeting": "Lunchmeeting",
+    "naMeeting": "NA-meeting",
+    "sauna": "Sauna en ijsbad",
+    "campfire": "Kampvuurmeeting",
+    "bbqLunch": "Barbecuelunch",
+    "eveningMeeting": "Avondmeeting",
+    "morningMeeting": "Ochtendmeeting",
+    "cycling": "Fietsplezier in het downhill- en trailpark",
+    "bbq": "Barbecue",
+    "campfireSpeaker": "Kampvuurmeeting met speaker",
+    "theme": "Thema: {theme}",
+    "themeWelcome": "Welkom",
+    "themeBasicText": "Basic Text-studie",
+    "themeSpirituality": "Spiritualiteit",
+    "lunchPlace": "Achter Knettsetra, waar piste 35 en 31 elkaar kruisen",
+    "t3Place": "Bij het dalstation van lift T3",
+    "price": "NOK 100 per persoon",
+    "booking": "Reserveren:",
+    "poster": "Programmaposter"
   }
 }

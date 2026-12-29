@@ -8,15 +8,16 @@ export default getRequestConfig(async ({ requestLocale }) => {
     ? requested
     : routing.defaultLocale;
 
-  const [ui, pamphlets] = await Promise.all([
+  const [ui, pamphlets, meetings] = await Promise.all([
     import(`../../messages/${locale}.json`).then((m) => m.default),
     import(`../../messages/pamphlets/${locale}.json`)
       .then((m) => m.default)
       .catch(() => ({})),
+    import(`../../messages/meetings/${locale}.json`).then((m) => m.default),
   ]);
 
   return {
     locale,
-    messages: { ...ui, pamphlets },
+    messages: { ...ui, pamphlets, meetings },
   };
 });

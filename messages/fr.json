@@ -24,7 +24,9 @@
     "readings": "Littérature",
     "readingsShort": "Litt.",
     "donate": "Faire un don",
-    "donateShort": "Don"
+    "donateShort": "Don",
+    "practical": "Infos pratiques",
+    "mailingAddress": "Adresse postale"
   },
   "home": {
     "heroEyebrow": "Narcotiques Anonymes · Trysil, Norvège",
@@ -75,8 +77,7 @@
     "contactCard": {
       "eyebrow": "Questions",
       "title": "Nous contacter",
-      "body": "Pour les questions sur la location de vélos, l'hébergement et autres, le mieux est de passer par notre page Facebook. Autres questions :",
-      "facebookLabel": "Notre page Facebook"
+      "body": "Des questions sur la location de vélos, l'hébergement ou autre ? Écrivez-nous :"
     }
   },
   "readings": {
@@ -111,6 +112,83 @@
     "copied": "Copié",
     "copyFailed": "Échec de la copie",
     "copiedToClipboard": "Copié dans le presse-papiers",
-    "couldNotCopy": "Impossible de copier"
+    "couldNotCopy": "Impossible de copier",
+    "tapToZoom": "Toucher pour zoomer",
+    "openFullscreen": "Ouvrir en plein écran : {name}",
+    "openOriginal": "Ouvrir l'original",
+    "zoomIn": "Agrandir",
+    "zoomOut": "Réduire",
+    "resetZoom": "Réinitialiser le zoom",
+    "close": "Fermer",
+    "textSize": "Taille du texte",
+    "textSmaller": "Réduire le texte",
+    "textLarger": "Agrandir le texte"
+  },
+  "events": {
+    "winter": "Hiver",
+    "summer": "Été",
+    "skiCta": "Voir le programme",
+    "bikeCta": "Voir l'itinéraire"
+  },
+  "bike": {
+    "heroTagline": "Nature · Amour · Fraternité",
+    "openCta": "Ouvrir",
+    "programCard": {
+      "eyebrow": "Programme",
+      "title": "Voir le programme",
+      "body": "Réunions, sorties à vélo et moments conviviaux pendant le week-end d'août."
+    },
+    "trailMapCard": {
+      "eyebrow": "À vélo",
+      "title": "Carte des pistes cyclables",
+      "body": "L'itinéraire officiel depuis Trysil à travers les forêts norvégiennes."
+    },
+    "hikingMapCard": {
+      "eyebrow": "À pied",
+      "title": "Carte de randonnée",
+      "body": "Des sentiers autour de Trysil pour se dégourdir les jambes."
+    }
+  },
+  "donate": {
+    "eyebrow": "7e Tradition",
+    "title": "Faire un don",
+    "fastest": "Le plus rapide · Norvège",
+    "sendTo": "Envoyer au numéro",
+    "tapToCopy": "Toucher pour copier le numéro",
+    "addNote": "Ajoutez un message :",
+    "otherWays": "Autres moyens",
+    "bankNorway": "Virement · Norvège",
+    "account": "Compte",
+    "iban": "IBAN · International",
+    "swish": "Swish · Suède",
+    "cash": "Espèces",
+    "cashBody": "Contribuez sur place, pendant les réunions.",
+    "quote": "Chaque groupe de NA devrait subvenir entièrement à ses besoins et refuser toute contribution de l’extérieur."
+  },
+  "program": {
+    "label": "Programme",
+    "skiTitle": "Programme de Ski & Recovery",
+    "bikeTitle": "Un week-end de fraternité et d'activités à Trysil",
+    "preliminary": "Programme provisoire. Les horaires peuvent changer.",
+    "everyDay": "Tous les jours",
+    "lunchMeeting": "Réunion de midi",
+    "naMeeting": "Réunion NA",
+    "sauna": "Sauna et bain glacé",
+    "campfire": "Réunion autour du feu",
+    "bbqLunch": "Déjeuner barbecue",
+    "eveningMeeting": "Réunion du soir",
+    "morningMeeting": "Réunion du matin",
+    "cycling": "Vélo au parc de descente et de sentiers",
+    "bbq": "Barbecue",
+    "campfireSpeaker": "Réunion autour du feu avec orateur",
+    "theme": "Thème : {theme}",
+    "themeWelcome": "Bienvenue",
+    "themeBasicText": "Étude du Texte de base",
+    "themeSpirituality": "Spiritualité",
+    "lunchPlace": "Derrière Knettsetra, au croisement des pistes 35 et 31",
+    "t3Place": "À la gare de départ de la remontée T3",
+    "price": "100 NOK par personne",
+    "booking": "Réservation :",
+    "poster": "Affiche du programme"
   }
 }

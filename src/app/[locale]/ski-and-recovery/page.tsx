@@ -4,6 +4,22 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import ClickableFlyer from "@/components/ClickableFlyer";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "ski" });
+  return pageMetadata({
+    locale,
+    route: "/ski-and-recovery",
+    title: t("heroTitle"),
+    description: `${t("heroTagline")} ${t("heroEyebrow")}.`,
+  });
+}
 
 export default async function SkiAndRecovery({
   params,
@@ -120,7 +136,7 @@ function SubPageCard({
       className="group block rounded-[12px] border border-espresso/10 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-espresso/30 hover:shadow-[var(--shadow-card)]"
     >
       <div
-        className="label text-sunset"
+        className="label text-sunset-deep"
         style={{ fontSize: "10px", letterSpacing: "0.22em", marginBottom: "6px" }}
       >
         {eyebrow}

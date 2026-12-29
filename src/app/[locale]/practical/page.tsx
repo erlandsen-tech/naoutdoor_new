@@ -3,10 +3,26 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ExternalLink, Mail, Phone } from "lucide-react";
 import { routing, type Locale } from "@/i18n/routing";
+import { pageMetadata } from "@/lib/seo";
 
 const PHONE_NUMBER = "+47 901 32 761";
 const PHONE_TEL = "+4790132761";
 const EMAIL = "mail@naoutdoor.org";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "practical" });
+  return pageMetadata({
+    locale,
+    route: "/practical",
+    title: t("heroTitle"),
+    description: t("heroTagline"),
+  });
+}
 
 export default async function Practical({
   params,
@@ -121,12 +137,6 @@ export default async function Practical({
                 <Mail className="h-3.5 w-3.5" aria-hidden />
                 <span>{EMAIL}</span>
               </a>
-              <span
-                className="label text-espresso/70"
-                style={{ fontSize: "13px", letterSpacing: "0.14em" }}
-              >
-                · {t("contactCard.facebookLabel")}
-              </span>
             </div>
           </div>
         </div>
@@ -138,7 +148,7 @@ export default async function Practical({
 function CardEyebrow({ children }: { children: React.ReactNode }) {
   return (
     <div
-      className="label text-sunset"
+      className="label text-sunset-deep"
       style={{
         fontSize: "10px",
         letterSpacing: "0.22em",

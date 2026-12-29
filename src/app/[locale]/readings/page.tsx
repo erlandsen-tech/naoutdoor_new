@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
+import { pageMetadata } from "@/lib/seo";
 
 const LANGUAGES: Array<{ locale: Locale; labelKey: Locale; flag: string }> = [
   { locale: "en", labelKey: "en", flag: "/flags/united-kingdom.png" },
@@ -25,6 +26,24 @@ const PAMPHLET_SLUGS = [
   "we-do-recover",
 ] as const;
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const [t, tNav] = await Promise.all([
+    getTranslations({ locale, namespace: "readings" }),
+    getTranslations({ locale, namespace: "nav" }),
+  ]);
+  return pageMetadata({
+    locale,
+    route: "/readings",
+    title: tNav("readings"),
+    description: t("subtitle"),
+  });
+}
+
 export default async function Readings({
   params,
 }: {
@@ -34,7 +53,8 @@ export default async function Readings({
   if (!routing.locales.includes(locale as Locale)) notFound();
   setRequestLocale(locale);
 
-  const [tPam, tLang] = await Promise.all([
+  const [t, tPam, tLang] = await Promise.all([
+    getTranslations({ locale, namespace: "readings" }),
     getTranslations({ locale, namespace: "pamphlets" }),
     getTranslations({ locale, namespace: "languages" }),
   ]);
@@ -47,10 +67,10 @@ export default async function Readings({
         style={{ paddingTop: "clamp(30px, 6vw, 60px)", paddingBottom: "clamp(20px, 4vw, 40px)" }}
       >
         <div
-          className="label text-sunset"
+          className="label text-sunset-deep"
           style={{ fontSize: "11px", letterSpacing: "0.28em", marginBottom: "10px" }}
         >
-          Readings & formats
+          {t("eyebrow")}
         </div>
         <h1
           className="display"
@@ -61,7 +81,7 @@ export default async function Readings({
             margin: 0,
           }}
         >
-          Readings.
+          {t("title")}
         </h1>
         <p
           className="mx-auto mt-4 max-w-xl italic text-ink/70"
@@ -71,30 +91,32 @@ export default async function Readings({
             lineHeight: "1.55",
           }}
         >
-          Meeting formats and core NA literature, available in eight languages.
+          {t("subtitle")}
         </p>
       </section>
 
       {/* Meeting formats */}
       <section className="mx-auto w-full max-w-3xl px-4 sm:px-6">
         <div
-          className="label text-espresso/55 mb-3"
+          className="label text-espresso/70 mb-3"
           style={{ fontSize: "10px", letterSpacing: "0.22em" }}
         >
-          Meeting format
+          {t("meetingFormatHeader")}
         </div>
         <div className="grid gap-3 md:grid-cols-2">
           <FormatCard
             href="/speaker-meeting"
-            eyebrow="Open meeting"
-            title="Speaker format"
-            body="The classic NA speaker meeting opening and closing script."
+            eyebrow={t("speakerEyebrow")}
+            title={t("speakerTitle")}
+            body={t("speakerBody")}
+            openLabel={t("openCta")}
           />
           <FormatCard
             href="/jft-meeting"
-            eyebrow="Daily reader"
-            title="JFT & SPAD format"
-            body="For Just for Today and Spiritual Principle a Day meetings."
+            eyebrow={t("jftEyebrow")}
+            title={t("jftTitle")}
+            body={t("jftBody")}
+            openLabel={t("openCta")}
           />
         </div>
       </section>
@@ -102,12 +124,12 @@ export default async function Readings({
       {/* Pamphlet list in current locale */}
       <section className="mx-auto w-full max-w-3xl px-4 pt-10 sm:px-6 md:pt-14">
         <div
-          className="label text-espresso/55 mb-3"
+          className="label text-espresso/70 mb-3"
           style={{ fontSize: "10px", letterSpacing: "0.22em" }}
         >
-          Literature · {tLang(locale as Locale)}
+          {t("literatureHeader")} · {tLang(locale as Locale)}
         </div>
-        <nav aria-label="Pamphlets" className="grid gap-2">
+        <nav aria-label={t("literatureHeader")} className="grid gap-2">
           {PAMPHLET_SLUGS.map((slug) => (
             <Link
               key={slug}
@@ -134,10 +156,10 @@ export default async function Readings({
       {/* Language grid — switches locale while staying on /readings */}
       <section className="mx-auto w-full max-w-3xl px-4 pt-10 sm:px-6 md:pt-14">
         <div
-          className="label text-espresso/55 mb-4"
+          className="label text-espresso/70 mb-4"
           style={{ fontSize: "10px", letterSpacing: "0.22em" }}
         >
-          Other languages
+          {t("otherLanguagesHeader")}
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
           {LANGUAGES.filter((l) => l.locale !== locale).map((lang) => (
@@ -178,11 +200,13 @@ function FormatCard({
   eyebrow,
   title,
   body,
+  openLabel,
 }: {
   href: string;
   eyebrow: string;
   title: string;
   body: string;
+  openLabel: string;
 }) {
   return (
     <Link
@@ -190,7 +214,7 @@ function FormatCard({
       className="group block rounded-[12px] border border-espresso/10 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-espresso/30 hover:shadow-[var(--shadow-card)]"
     >
       <div
-        className="label text-sunset"
+        className="label text-sunset-deep"
         style={{ fontSize: "10px", letterSpacing: "0.22em", marginBottom: "6px" }}
       >
         {eyebrow}
@@ -221,7 +245,7 @@ function FormatCard({
         className="label mt-4 flex items-center gap-2 text-espresso transition-transform group-hover:gap-3"
         style={{ fontSize: "11px", letterSpacing: "0.18em" }}
       >
-        <span>Open</span>
+        <span>{openLabel}</span>
         <span aria-hidden>→</span>
       </div>
     </Link>

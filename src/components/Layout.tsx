@@ -14,9 +14,6 @@ export default function Layout({ children }: LayoutProps) {
       <main
         id="main"
         className="relative flex flex-1 flex-col"
-        style={{
-          paddingBottom: "calc(var(--tabbar-h) + var(--tabbar-offset) + 12px)",
-        }}
       >
         {children}
       </main>

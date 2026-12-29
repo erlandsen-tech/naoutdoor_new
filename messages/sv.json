@@ -24,7 +24,9 @@
     "readings": "Litteratur",
     "readingsShort": "Litt.",
     "donate": "Bidra",
-    "donateShort": "Bidra"
+    "donateShort": "Bidra",
+    "practical": "Praktisk info",
+    "mailingAddress": "Postadress"
   },
   "home": {
     "heroEyebrow": "Anonyma Narkomaner · Trysil, Norge",
@@ -75,8 +77,7 @@
     "contactCard": {
       "eyebrow": "Frågor",
       "title": "Kontakta oss",
-      "body": "Frågor om cykeluthyrning, boende och liknande ställs bäst på vår Facebook-sida. Övriga frågor:",
-      "facebookLabel": "Vår Facebook-sida"
+      "body": "Frågor om cykeluthyrning, boende eller annat? Mejla oss:"
     }
   },
   "readings": {
@@ -111,6 +112,83 @@
     "copied": "Kopierad",
     "copyFailed": "Kopiering misslyckades",
     "copiedToClipboard": "Kopierad till urklipp",
-    "couldNotCopy": "Kunde inte kopiera"
+    "couldNotCopy": "Kunde inte kopiera",
+    "tapToZoom": "Tryck för att zooma",
+    "openFullscreen": "Öppna i helskärm: {name}",
+    "openOriginal": "Öppna original",
+    "zoomIn": "Zooma in",
+    "zoomOut": "Zooma ut",
+    "resetZoom": "Återställ zoom",
+    "close": "Stäng",
+    "textSize": "Textstorlek",
+    "textSmaller": "Mindre text",
+    "textLarger": "Större text"
+  },
+  "events": {
+    "winter": "Vinter",
+    "summer": "Sommar",
+    "skiCta": "Se programmet",
+    "bikeCta": "Se rutten"
+  },
+  "bike": {
+    "heroTagline": "Natur · Kärlek · Gemenskap",
+    "openCta": "Öppna",
+    "programCard": {
+      "eyebrow": "Program",
+      "title": "Se programmet",
+      "body": "Möten, cykelturer och samvaro under augustihelgen."
+    },
+    "trailMapCard": {
+      "eyebrow": "På två hjul",
+      "title": "Cykelkarta",
+      "body": "Den officiella rutten från Trysil genom de norska skogarna."
+    },
+    "hikingMapCard": {
+      "eyebrow": "Till fots",
+      "title": "Vandringskarta",
+      "body": "Leder runt Trysil när du vill sträcka på benen."
+    }
+  },
+  "donate": {
+    "eyebrow": "7:e traditionen",
+    "title": "Bidra",
+    "fastest": "Snabbast · Norge",
+    "sendTo": "Skicka till nummer",
+    "tapToCopy": "Tryck för att kopiera numret",
+    "addNote": "Skriv i meddelandet:",
+    "otherWays": "Andra sätt",
+    "bankNorway": "Banköverföring · Norge",
+    "account": "Konto",
+    "iban": "IBAN · Internationellt",
+    "swish": "Swish · Sverige",
+    "cash": "Kontant",
+    "cashBody": "Bidra på mötena.",
+    "quote": "Varje NA-grupp bör vara helt självförsörjande och avböja bidrag utifrån."
+  },
+  "program": {
+    "label": "Program",
+    "skiTitle": "Program för Ski & Recovery",
+    "bikeTitle": "En helg med gemenskap och aktiviteter i Trysil",
+    "preliminary": "Preliminärt program. Tiderna kan ändras.",
+    "everyDay": "Varje dag",
+    "lunchMeeting": "Lunchmöte",
+    "naMeeting": "NA-möte",
+    "sauna": "Bastu och isbad",
+    "campfire": "Möte vid lägerelden",
+    "bbqLunch": "Grillunch",
+    "eveningMeeting": "Kvällsmöte",
+    "morningMeeting": "Morgonmöte",
+    "cycling": "Cykelskoj i downhill- och trailparken",
+    "bbq": "Grillning",
+    "campfireSpeaker": "Möte vid lägerelden med speaker",
+    "theme": "Tema: {theme}",
+    "themeWelcome": "Välkommen",
+    "themeBasicText": "Basic Text-studie",
+    "themeSpirituality": "Andlighet",
+    "lunchPlace": "Bakom Knettsetra, där pist 35 och 31 korsas",
+    "t3Place": "Vid dalstationen till liften T3",
+    "price": "100 NOK per person",
+    "booking": "Bokning:",
+    "poster": "Programaffisch"
   }
 }

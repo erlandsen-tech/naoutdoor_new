@@ -1,5 +1,7 @@
-export type NavItem = {
-  id: "home" | "ski" | "bike" | "readings" | "donate";
+type TabId = "home" | "ski" | "bike" | "readings" | "donate";
+
+export type NavItem<Id extends string = TabId | "practical"> = {
+  id: Id;
   href: string;
 };
 
@@ -7,12 +9,20 @@ export type NavItem = {
 //   nav.home, nav.homeShort, nav.ski, nav.skiShort, etc.
 // The href values are always the default-locale path; the <Link> component
 // from next-intl's navigation helpers will add the locale prefix per request.
-export const NAV_ITEMS: NavItem[] = [
+// The mobile tab bar has room for these five.
+export const TAB_ITEMS: NavItem<TabId>[] = [
   { id: "home", href: "/" },
   { id: "ski", href: "/ski-and-recovery" },
   { id: "bike", href: "/bike-2-basic" },
   { id: "readings", href: "/readings" },
   { id: "donate", href: "/donations" },
+];
+
+// Desktop header and footer (the footer also shows on phones).
+export const NAV_ITEMS: NavItem[] = [
+  ...TAB_ITEMS.slice(0, 3),
+  { id: "practical", href: "/practical" },
+  ...TAB_ITEMS.slice(3),
 ];
 
 export function hasReadableText(pathname: string | null): boolean {
@@ -38,6 +48,7 @@ export function activeId(pathname: string | null): NavItem["id"] | "" {
   if (stripped === "/" || stripped === "") return "home";
   if (stripped.startsWith("/ski-and-recovery")) return "ski";
   if (stripped.startsWith("/bike-2-basic")) return "bike";
+  if (stripped.startsWith("/practical")) return "practical";
   if (stripped.startsWith("/donations")) return "donate";
   if (
     stripped.startsWith("/readings") ||

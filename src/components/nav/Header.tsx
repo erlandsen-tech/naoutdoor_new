@@ -1,22 +1,16 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useTranslations, useLocale } from "next-intl";
+import { useTranslations } from "next-intl";
 import { NAV_ITEMS, activeId, hasReadableText } from "./navConfig";
-import { routing } from "@/i18n/routing";
+import { Link } from "@/i18n/navigation";
 import TextSizeControl from "../TextSizeControl";
 import LanguageSwitcher from "../LanguageSwitcher";
 
-function localePrefix(locale: string): string {
-  return locale === routing.defaultLocale ? "" : `/${locale}`;
-}
-
 export default function Header() {
   const pathname = usePathname();
-  const locale = useLocale();
   const t = useTranslations("nav");
   const active = activeId(pathname);
   const showTextSize = hasReadableText(pathname);
@@ -29,7 +23,6 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const prefix = localePrefix(locale);
 
   return (
     <header
@@ -49,7 +42,7 @@ export default function Header() {
          *  Always visible on all screens; the header's cream backdrop keeps
          *  the dark logo legible even over dark hero imagery. */}
         <Link
-          href={prefix || "/"}
+          href="/"
           className="flex items-center gap-3 group"
           aria-label={t("brandAria")}
         >
@@ -75,7 +68,7 @@ export default function Header() {
               {t("brand")}
             </span>
             <span
-              className="label text-espresso/55 mt-[3px] hidden sm:inline-block"
+              className="label text-espresso/70 mt-[3px] hidden sm:inline-block"
               style={{
                 fontSize: "9.5px",
                 letterSpacing: "0.3em",
@@ -91,17 +84,21 @@ export default function Header() {
           {showTextSize && <TextSizeControl />}
 
           {/* Desktop nav */}
-          <nav aria-label={t("primaryNav")} className="hidden md:flex items-center">
+          <nav aria-label={t("primaryNav")} className="hidden lg:flex items-center">
             <div className="flex items-center gap-1 rounded-full border border-espresso/15 bg-[rgba(255,255,255,0.7)] px-2 py-1.5 backdrop-blur-md shadow-[0_4px_14px_rgba(31,22,17,0.06)]">
               {NAV_ITEMS.map((item, i) => {
                 const isActive = active === item.id;
-                const href = `${prefix}${item.href === "/" ? "" : item.href}` || "/";
                 return (
-                  <span key={item.id} className="flex items-center">
+                  <span
+                    key={item.id}
+                    className={`items-center ${
+                      item.id === "practical" ? "hidden xl:flex" : "flex"
+                    }`}
+                  >
                     <Link
-                      href={href}
+                      href={item.href}
                       aria-current={isActive ? "page" : undefined}
-                      className={`label relative rounded-full px-3.5 py-2 text-[11.5px] transition-all ${
+                      className={`label relative whitespace-nowrap rounded-full px-3.5 py-2 text-[11.5px] transition-all ${
                         isActive
                           ? "bg-espresso text-cream"
                           : "text-espresso/85 hover:bg-espresso/5"
@@ -113,7 +110,7 @@ export default function Header() {
                     {i < NAV_ITEMS.length - 1 && (
                       <span
                         aria-hidden
-                        className="label px-0.5 text-espresso/30 text-[12px] select-none"
+                        className="label hidden px-0.5 xl:inline text-espresso/30 text-[12px] select-none"
                       >
                         {"//"}
                       </span>

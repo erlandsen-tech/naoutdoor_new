@@ -1,24 +1,12 @@
 import type { MetadataRoute } from "next";
-import { routing, type Locale } from "@/i18n/routing";
-
-const SITE_URL = "https://naoutdoor.org";
-
-// BCP-47 tags for hreflang (must match [locale]/layout.tsx)
-const BCP47: Record<Locale, string> = {
-  en: "en",
-  nb: "nb-NO",
-  sv: "sv-SE",
-  da: "da-DK",
-  nl: "nl-NL",
-  de: "de-DE",
-  fr: "fr-FR",
-  fi: "fi-FI",
-};
+import { routing } from "@/i18n/routing";
+import { alternatesFor, buildUrl } from "@/lib/seo";
 
 // All locale-prefixed routes under app/[locale]/
 const LOCALE_ROUTES = [
   "", // home
   "/readings",
+  "/practical",
   "/donations",
   "/speaker-meeting",
   "/jft-meeting",
@@ -40,23 +28,6 @@ const PAMPHLET_SLUGS = [
   "just-for-today",
   "we-do-recover",
 ];
-
-function localePath(locale: Locale): string {
-  return locale === routing.defaultLocale ? "" : `/${locale}`;
-}
-
-function buildUrl(locale: Locale, route: string): string {
-  return `${SITE_URL}${localePath(locale)}${route}`;
-}
-
-function alternatesFor(route: string): Record<string, string> {
-  return {
-    ...Object.fromEntries(
-      routing.locales.map((l) => [BCP47[l], buildUrl(l, route)]),
-    ),
-    "x-default": `${SITE_URL}${route}`,
-  };
-}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

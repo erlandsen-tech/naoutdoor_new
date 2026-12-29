@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, type Locale } from "@/i18n/routing";
 import ReadingFooter from "@/components/ReadingFooter";
+import { pageMetadata } from "@/lib/seo";
 
 const SLUGS = [
   "who",
@@ -48,7 +49,16 @@ export async function generateMetadata({
     return {};
   }
   const t = await getTranslations({ locale, namespace: "pamphlets" });
-  return { title: t(`${slug}.title`) };
+  const body = (t.raw(`${slug}.body`) as string)
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return pageMetadata({
+    locale,
+    route: `/readings/${slug}`,
+    title: t(`${slug}.title`),
+    description: body.length > 155 ? `${body.slice(0, 154).trimEnd()}…` : body,
+  });
 }
 
 export default async function PamphletPage({
@@ -63,14 +73,13 @@ export default async function PamphletPage({
   setRequestLocale(locale);
 
   const t = await getTranslations({ locale, namespace: "pamphlets" });
-  const readingsHref = locale === routing.defaultLocale ? "/readings" : `/${locale}/readings`;
 
   return (
     <>
       <div>
         <div className="pam" id={SLUG_ID[slug]}>
           <div className="box-pam">
-            <h2>{t(`${slug}.title`)}</h2>
+            <h1>{t(`${slug}.title`)}</h1>
             <p
               dangerouslySetInnerHTML={{
                 __html: t.raw(`${slug}.body`) as string,
@@ -79,7 +88,7 @@ export default async function PamphletPage({
           </div>
         </div>
       </div>
-      <ReadingFooter backHref={readingsHref} />
+      <ReadingFooter />
     </>
   );
 }

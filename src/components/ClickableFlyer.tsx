@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { ZoomIn } from "lucide-react";
 import ImageLightbox from "./ImageLightbox";
 
@@ -23,15 +24,8 @@ export default function ClickableFlyer({
   height = 1300,
   priority = false,
 }: ClickableFlyerProps) {
+  const t = useTranslations("common");
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpen(false);
-    }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
 
   return (
     <>
@@ -39,7 +33,7 @@ export default function ClickableFlyer({
         <button
           type="button"
           onClick={() => setOpen(true)}
-          aria-label={`Open ${alt} fullscreen`}
+          aria-label={t("openFullscreen", { name: alt })}
           className="group relative block overflow-hidden rounded-[14px] bg-white p-2 shadow-[var(--shadow-card)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sunset"
           style={{ maxWidth }}
         >
@@ -56,7 +50,7 @@ export default function ClickableFlyer({
             style={{ fontSize: "10.5px", letterSpacing: "0.18em" }}
           >
             <ZoomIn className="h-3.5 w-3.5" aria-hidden />
-            <span>Tap to zoom</span>
+            <span>{t("tapToZoom")}</span>
           </span>
         </button>
       </div>
