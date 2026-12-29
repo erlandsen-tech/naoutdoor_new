@@ -57,6 +57,9 @@
       "eyebrow": "I bakken",
       "title": "Løypekart",
       "body": "Bla og zoom inn på det nyeste løypekartet for Trysil."
+    },
+    "infoCard": {
+      "body": "Påmelding, pris, overnatting og reise."
     }
   },
   "practical": {
@@ -78,6 +81,54 @@
       "eyebrow": "Spørsmål",
       "title": "Ta kontakt",
       "body": "Spørsmål om sykkelutleie, overnatting eller annet? Send oss en e-post:"
+    },
+    "skiCard": {
+      "eyebrow": "Ski & Recovery",
+      "title": "Greit å vite",
+      "items": {
+        "signup": {
+          "q": "Påmelding",
+          "a": "Du trenger ikke melde deg på. Du registrerer deg på møtet."
+        },
+        "cost": {
+          "q": "Pris",
+          "a": "Det er gratis å delta. Kostnadene dekkes av 7. tradisjon. Badstue og isbad koster 100 kr."
+        },
+        "own": {
+          "q": "Dette betaler du selv",
+          "a": "Reise, overnatting, heiskort, skileie og mat."
+        },
+        "lodging": {
+          "q": "Overnatting",
+          "a": "Bestill så fort du kan. Folk bor på alt fra hytter til hoteller."
+        },
+        "days": {
+          "q": "Bare noen av dagene?",
+          "a": "Det går fint. Kom når det passer deg."
+        },
+        "notSkiing": {
+          "q": "Går du ikke på ski?",
+          "a": "Gå en fottur, prøv langrenn eller ta skikurs."
+        },
+        "family": {
+          "q": "Familie og venner",
+          "a": "Ta dem med, barn også."
+        },
+        "language": {
+          "q": "Språk",
+          "a": "Møtene går på norsk, svensk eller engelsk, alt etter hvem som er der."
+        }
+      }
+    },
+    "travelCard": {
+      "eyebrow": "Reise",
+      "title": "Slik kommer du til Trysil",
+      "busTitle": "Buss fra Oslo",
+      "busBody": "Trysilekspressen går fra Oslo bussterminal og Oslo lufthavn Gardermoen. Turen tar rundt tre timer. Kjøp billett på forhånd.",
+      "trainTitle": "Tog og buss",
+      "trainBody": "Ta toget til Elverum og lokalbuss derfra til Trysil. Søk opp hele reisen på Entur.",
+      "otherTitle": "Bil eller fly",
+      "otherBody": "Trysil.com har veibeskrivelse, flyplasser og transfer."
     }
   },
   "readings": {

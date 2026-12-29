@@ -57,6 +57,9 @@
       "eyebrow": "Op de berg",
       "title": "Pistekaart",
       "body": "Blader en zoom in op de meest recente pistekaart van Trysil."
+    },
+    "infoCard": {
+      "body": "Aanmelden, kosten, verblijf en reis."
     }
   },
   "practical": {
@@ -78,6 +81,54 @@
       "eyebrow": "Vragen",
       "title": "Neem contact op",
       "body": "Vragen over fietsverhuur, accommodatie of iets anders? Stuur ons een e-mail:"
+    },
+    "skiCard": {
+      "eyebrow": "Ski & Recovery",
+      "title": "Goed om te weten",
+      "items": {
+        "signup": {
+          "q": "Aanmelden",
+          "a": "Je hoeft je niet vooraf aan te melden. Je registreert je op de bijeenkomst."
+        },
+        "cost": {
+          "q": "Kosten",
+          "a": "Deelname is gratis. De kosten worden gedekt door de 7e traditie. Sauna en ijsbad kosten 100 Noorse kronen."
+        },
+        "own": {
+          "q": "Dit betaal je zelf",
+          "a": "Reis, verblijf, skipas, skihuur en eten."
+        },
+        "lodging": {
+          "q": "Verblijf",
+          "a": "Boek zo snel mogelijk. Mensen verblijven overal, van huisjes tot hotels."
+        },
+        "days": {
+          "q": "Maar een paar dagen?",
+          "a": "Dat kan. Kom wanneer het jou uitkomt."
+        },
+        "notSkiing": {
+          "q": "Ski je niet?",
+          "a": "Ga wandelen, probeer langlaufen of neem skiles."
+        },
+        "family": {
+          "q": "Familie en vrienden",
+          "a": "Neem ze mee, kinderen ook."
+        },
+        "language": {
+          "q": "Taal",
+          "a": "De bijeenkomsten zijn in het Noors, Zweeds of Engels, afhankelijk van wie er is."
+        }
+      }
+    },
+    "travelCard": {
+      "eyebrow": "Reis",
+      "title": "Zo kom je in Trysil",
+      "busTitle": "Bus vanuit Oslo",
+      "busBody": "Trysilekspressen vertrekt vanaf het busstation van Oslo en de luchthaven Oslo Gardermoen. De rit duurt ongeveer drie uur. Koop je ticket vooraf.",
+      "trainTitle": "Trein en bus",
+      "trainBody": "Neem de trein naar Elverum en vandaar een lokale bus naar Trysil. Zoek de hele reis op via Entur.",
+      "otherTitle": "Auto of vliegtuig",
+      "otherBody": "Op trysil.com vind je routes, luchthavens en transfers."
     }
   },
   "readings": {

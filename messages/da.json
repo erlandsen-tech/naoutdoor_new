@@ -57,6 +57,9 @@
       "eyebrow": "På bjerget",
       "title": "Pistekort",
       "body": "Bladr og zoom ind på det seneste pistekort for Trysil."
+    },
+    "infoCard": {
+      "body": "Tilmelding, pris, overnatning og rejse."
     }
   },
   "practical": {
@@ -78,6 +81,54 @@
       "eyebrow": "Spørgsmål",
       "title": "Kontakt os",
       "body": "Spørgsmål om cykeludlejning, overnatning eller andet? Send os en e-mail:"
+    },
+    "skiCard": {
+      "eyebrow": "Ski & Recovery",
+      "title": "Godt at vide",
+      "items": {
+        "signup": {
+          "q": "Tilmelding",
+          "a": "Du behøver ikke tilmelde dig på forhånd. Du registrerer dig på mødet."
+        },
+        "cost": {
+          "q": "Pris",
+          "a": "Det er gratis at deltage. Udgifterne dækkes af 7. tradition. Sauna og isbad koster 100 norske kroner."
+        },
+        "own": {
+          "q": "Det betaler du selv",
+          "a": "Rejse, overnatning, liftkort, skileje og mad."
+        },
+        "lodging": {
+          "q": "Overnatning",
+          "a": "Book så hurtigt du kan. Folk bor i alt fra hytter til hoteller."
+        },
+        "days": {
+          "q": "Kun nogle af dagene?",
+          "a": "Det er helt fint. Kom, når det passer dig."
+        },
+        "notSkiing": {
+          "q": "Står du ikke på ski?",
+          "a": "Gå en tur, prøv langrend eller tag på skiskole."
+        },
+        "family": {
+          "q": "Familie og venner",
+          "a": "Tag dem med, også børn."
+        },
+        "language": {
+          "q": "Sprog",
+          "a": "Møderne holdes på norsk, svensk eller engelsk, alt efter hvem der er der."
+        }
+      }
+    },
+    "travelCard": {
+      "eyebrow": "Rejse",
+      "title": "Sådan kommer du til Trysil",
+      "busTitle": "Bus fra Oslo",
+      "busBody": "Trysilekspressen kører fra Oslo busterminal og Oslo Lufthavn Gardermoen. Turen tager omkring tre timer. Køb billet på forhånd.",
+      "trainTitle": "Tog og bus",
+      "trainBody": "Tag toget til Elverum og lokalbus derfra til Trysil. Søg hele rejsen på Entur.",
+      "otherTitle": "Bil eller fly",
+      "otherBody": "På trysil.com finder du kørselsvejledning, lufthavne og transfer."
     }
   },
   "readings": {

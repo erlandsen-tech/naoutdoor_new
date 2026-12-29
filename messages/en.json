@@ -57,6 +57,9 @@
       "eyebrow": "On the mountain",
       "title": "Ski trail map",
       "body": "Browse and zoom into the latest Trysil piste map."
+    },
+    "infoCard": {
+      "body": "Sign-up, costs, lodging and how to get there."
     }
   },
   "practical": {
@@ -78,6 +81,54 @@
       "eyebrow": "Questions",
       "title": "Get in touch",
       "body": "Questions about bike rental, accommodation or anything else? Send us an email:"
+    },
+    "skiCard": {
+      "eyebrow": "Ski & Recovery",
+      "title": "Good to know",
+      "items": {
+        "signup": {
+          "q": "Sign-up",
+          "a": "No need to sign up in advance. You register at the meeting."
+        },
+        "cost": {
+          "q": "Cost",
+          "a": "Taking part is free. The 7th Tradition covers the costs. The sauna and ice bath cost NOK 100."
+        },
+        "own": {
+          "q": "What you pay for yourself",
+          "a": "Travel, lodging, lift pass, ski rental and food."
+        },
+        "lodging": {
+          "q": "Lodging",
+          "a": "Book as soon as you can. People stay in everything from cabins to hotels."
+        },
+        "days": {
+          "q": "Only some of the days?",
+          "a": "That's fine. Come when it suits you."
+        },
+        "notSkiing": {
+          "q": "Not a skier?",
+          "a": "Go for a walk, try cross-country skiing or take a ski lesson."
+        },
+        "family": {
+          "q": "Family and friends",
+          "a": "Bring them along, children too."
+        },
+        "language": {
+          "q": "Language",
+          "a": "Meetings are held in Norwegian, Swedish or English, depending on who is there."
+        }
+      }
+    },
+    "travelCard": {
+      "eyebrow": "Travel",
+      "title": "Getting to Trysil",
+      "busTitle": "Bus from Oslo",
+      "busBody": "Trysilekspressen runs from Oslo Bus Terminal and Oslo Airport Gardermoen. The trip takes about three hours. Buy your ticket in advance.",
+      "trainTitle": "Train and bus",
+      "trainBody": "Take the train to Elverum and a local bus from there to Trysil. Search for the whole trip on Entur.",
+      "otherTitle": "By car or plane",
+      "otherBody": "The Trysil website has directions, airports and transfers."
     }
   },
   "readings": {

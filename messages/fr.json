@@ -57,6 +57,9 @@
       "eyebrow": "Sur la montagne",
       "title": "Plan des pistes",
       "body": "Parcourez et zoomez sur le plan des pistes de Trysil le plus récent."
+    },
+    "infoCard": {
+      "body": "Inscription, prix, hébergement et transport."
     }
   },
   "practical": {
@@ -78,6 +81,54 @@
       "eyebrow": "Questions",
       "title": "Nous contacter",
       "body": "Des questions sur la location de vélos, l'hébergement ou autre ? Écrivez-nous :"
+    },
+    "skiCard": {
+      "eyebrow": "Ski & Recovery",
+      "title": "Bon à savoir",
+      "items": {
+        "signup": {
+          "q": "Inscription",
+          "a": "Pas besoin de s'inscrire à l'avance. Vous vous enregistrez à la réunion."
+        },
+        "cost": {
+          "q": "Prix",
+          "a": "La participation est gratuite. Les frais sont couverts par la 7e tradition. Le sauna et le bain glacé coûtent 100 couronnes norvégiennes."
+        },
+        "own": {
+          "q": "À votre charge",
+          "a": "Voyage, hébergement, forfait de ski, location de skis et repas."
+        },
+        "lodging": {
+          "q": "Hébergement",
+          "a": "Réservez dès que possible. Les gens logent partout, du chalet à l'hôtel."
+        },
+        "days": {
+          "q": "Seulement quelques jours ?",
+          "a": "Pas de problème. Venez quand cela vous convient."
+        },
+        "notSkiing": {
+          "q": "Vous ne skiez pas ?",
+          "a": "Partez en balade, essayez le ski de fond ou prenez un cours de ski."
+        },
+        "family": {
+          "q": "Famille et amis",
+          "a": "Venez avec eux, enfants compris."
+        },
+        "language": {
+          "q": "Langue",
+          "a": "Les réunions se tiennent en norvégien, en suédois ou en anglais, selon les personnes présentes."
+        }
+      }
+    },
+    "travelCard": {
+      "eyebrow": "Voyage",
+      "title": "Venir à Trysil",
+      "busTitle": "Bus depuis Oslo",
+      "busBody": "Trysilekspressen part de la gare routière d'Oslo et de l'aéroport d'Oslo Gardermoen. Le trajet dure environ trois heures. Achetez votre billet à l'avance.",
+      "trainTitle": "Train et bus",
+      "trainBody": "Prenez le train jusqu'à Elverum, puis un bus local jusqu'à Trysil. Cherchez le trajet complet sur Entur.",
+      "otherTitle": "Voiture ou avion",
+      "otherBody": "Le site trysil.com indique les itinéraires, les aéroports et les transferts."
     }
   },
   "readings": {

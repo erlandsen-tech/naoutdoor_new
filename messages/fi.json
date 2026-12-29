@@ -57,6 +57,9 @@
       "eyebrow": "Tunturissa",
       "title": "Rinnekartta",
       "body": "Selaa ja zoomaa Trysilin uusinta rinnekarttaa."
+    },
+    "infoCard": {
+      "body": "Ilmoittautuminen, hinta, majoitus ja matka."
     }
   },
   "practical": {
@@ -78,6 +81,54 @@
       "eyebrow": "Kysymykset",
       "title": "Ota yhteyttä",
       "body": "Kysyttävää pyörävuokrauksesta, majoituksesta tai muusta? Lähetä meille sähköpostia:"
+    },
+    "skiCard": {
+      "eyebrow": "Ski & Recovery",
+      "title": "Hyvä tietää",
+      "items": {
+        "signup": {
+          "q": "Ilmoittautuminen",
+          "a": "Etukäteen ei tarvitse ilmoittautua. Rekisteröidyt kokouksessa."
+        },
+        "cost": {
+          "q": "Hinta",
+          "a": "Osallistuminen on ilmaista. Kulut katetaan 7. perinteen mukaisesti. Sauna ja jääkylpy maksavat 100 Norjan kruunua."
+        },
+        "own": {
+          "q": "Maksat itse",
+          "a": "Matkat, majoitus, hissilippu, suksivuokra ja ruoka."
+        },
+        "lodging": {
+          "q": "Majoitus",
+          "a": "Varaa mahdollisimman pian. Väkeä majoittuu kaikkialla mökeistä hotelleihin."
+        },
+        "days": {
+          "q": "Vain osan päivistä?",
+          "a": "Se sopii. Tule silloin, kun sinulle käy."
+        },
+        "notSkiing": {
+          "q": "Etkö laske?",
+          "a": "Lähde kävelylle, kokeile murtomaahiihtoa tai mene hiihtokouluun."
+        },
+        "family": {
+          "q": "Perhe ja ystävät",
+          "a": "Ota heidät mukaan, myös lapset."
+        },
+        "language": {
+          "q": "Kieli",
+          "a": "Kokoukset pidetään norjaksi, ruotsiksi tai englanniksi sen mukaan, keitä on paikalla."
+        }
+      }
+    },
+    "travelCard": {
+      "eyebrow": "Matka",
+      "title": "Näin pääset Trysiliin",
+      "busTitle": "Bussi Oslosta",
+      "busBody": "Trysilekspressen lähtee Oslon linja-autoasemalta ja Oslo Gardermoenin lentoasemalta. Matka kestää noin kolme tuntia. Osta lippu etukäteen.",
+      "trainTitle": "Juna ja bussi",
+      "trainBody": "Mene junalla Elverumiin ja sieltä paikallisbussilla Trysiliin. Hae koko matka Entur-palvelusta.",
+      "otherTitle": "Auto tai lentokone",
+      "otherBody": "Trysil.com-sivustolla on ajo-ohjeet, lentoasemat ja kuljetukset."
     }
   },
   "readings": {

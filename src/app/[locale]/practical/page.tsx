@@ -9,6 +9,17 @@ const PHONE_NUMBER = "+47 901 32 761";
 const PHONE_TEL = "+4790132761";
 const EMAIL = "mail@naoutdoor.org";
 
+const SKI_ITEMS = [
+  "signup",
+  "cost",
+  "own",
+  "lodging",
+  "days",
+  "notSkiing",
+  "family",
+  "language",
+] as const;
+
 export async function generateMetadata({
   params,
 }: {
@@ -34,6 +45,31 @@ export default async function Practical({
   setRequestLocale(locale);
 
   const t = await getTranslations({ locale, namespace: "practical" });
+
+  // Times and prices stay on the operators' own pages, so they never go stale here.
+  const norwegian = locale === "nb";
+  const travel = [
+    {
+      title: t("travelCard.busTitle"),
+      body: t("travelCard.busBody"),
+      href: "https://www.nor-way.no/ruter/trysilekspressen/",
+      link: "nor-way.no",
+    },
+    {
+      title: t("travelCard.trainTitle"),
+      body: t("travelCard.trainBody"),
+      href: norwegian ? "https://entur.no/" : "https://entur.no/en",
+      link: "entur.no",
+    },
+    {
+      title: t("travelCard.otherTitle"),
+      body: t("travelCard.otherBody"),
+      href: norwegian
+        ? "https://www.trysil.com/transport/slik-kommer-du-deg-hit/"
+        : "https://www.trysil.com/en/transport/How-to-get-here/",
+      link: "trysil.com",
+    },
+  ];
 
   return (
     <div className="flex flex-1 flex-col">
@@ -90,6 +126,47 @@ export default async function Practical({
 
       <section className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 md:py-14">
         <div className="flex flex-col gap-4 md:gap-6">
+          {/* Ski & Recovery: good to know */}
+          <div className="rounded-[12px] border border-espresso/10 bg-cream/60 p-5">
+            <CardEyebrow>{t("skiCard.eyebrow")}</CardEyebrow>
+            <CardTitle>{t("skiCard.title")}</CardTitle>
+            <dl className="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+              {SKI_ITEMS.map((id) => (
+                <div key={id}>
+                  <dt className="font-semibold">{t(`skiCard.items.${id}.q`)}</dt>
+                  <dd className="mt-1 text-ink/80">
+                    {t(`skiCard.items.${id}.a`)}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          {/* Getting to Trysil */}
+          <div className="rounded-[12px] border border-espresso/10 bg-cream/60 p-5">
+            <CardEyebrow>{t("travelCard.eyebrow")}</CardEyebrow>
+            <CardTitle>{t("travelCard.title")}</CardTitle>
+            <dl className="mt-4 grid gap-5">
+              {travel.map(({ title, body, href, link }) => (
+                <div key={href}>
+                  <dt className="font-semibold">{title}</dt>
+                  <dd className="mt-1 text-ink/80">
+                    {body}{" "}
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-espresso underline decoration-sunset/60 underline-offset-4 hover:decoration-sunset"
+                    >
+                      {link}
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+                    </a>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
           {/* Trysil external link */}
           <a
             href="https://www.trysil.com"

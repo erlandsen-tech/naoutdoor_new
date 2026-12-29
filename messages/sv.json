@@ -57,6 +57,9 @@
       "eyebrow": "I backen",
       "title": "Pistkarta",
       "body": "Bläddra och zooma i den senaste pistkartan för Trysil."
+    },
+    "infoCard": {
+      "body": "Anmälan, kostnad, boende och resa."
     }
   },
   "practical": {
@@ -78,6 +81,54 @@
       "eyebrow": "Frågor",
       "title": "Kontakta oss",
       "body": "Frågor om cykeluthyrning, boende eller annat? Mejla oss:"
+    },
+    "skiCard": {
+      "eyebrow": "Ski & Recovery",
+      "title": "Bra att veta",
+      "items": {
+        "signup": {
+          "q": "Anmälan",
+          "a": "Du behöver inte anmäla dig i förväg. Du registrerar dig på mötet."
+        },
+        "cost": {
+          "q": "Kostnad",
+          "a": "Det är gratis att delta. Kostnaderna täcks av 7:e traditionen. Bastu och isbad kostar 100 norska kronor."
+        },
+        "own": {
+          "q": "Det här betalar du själv",
+          "a": "Resa, boende, liftkort, skidhyra och mat."
+        },
+        "lodging": {
+          "q": "Boende",
+          "a": "Boka så snart du kan. Folk bor i allt från stugor till hotell."
+        },
+        "days": {
+          "q": "Bara några av dagarna?",
+          "a": "Det går bra. Kom när det passar dig."
+        },
+        "notSkiing": {
+          "q": "Åker du inte skidor?",
+          "a": "Ta en promenad, prova längdskidor eller gå i skidskola."
+        },
+        "family": {
+          "q": "Familj och vänner",
+          "a": "Ta med dem, barn också."
+        },
+        "language": {
+          "q": "Språk",
+          "a": "Mötena hålls på norska, svenska eller engelska, beroende på vilka som är där."
+        }
+      }
+    },
+    "travelCard": {
+      "eyebrow": "Resa",
+      "title": "Så tar du dig till Trysil",
+      "busTitle": "Buss från Oslo",
+      "busBody": "Trysilekspressen går från Oslo bussterminal och Oslo flygplats Gardermoen. Resan tar ungefär tre timmar. Köp biljett i förväg.",
+      "trainTitle": "Tåg och buss",
+      "trainBody": "Ta tåget till Elverum och lokalbuss därifrån till Trysil. Sök hela resan på Entur.",
+      "otherTitle": "Bil eller flyg",
+      "otherBody": "På trysil.com finns vägbeskrivning, flygplatser och transfer."
     }
   },
   "readings": {

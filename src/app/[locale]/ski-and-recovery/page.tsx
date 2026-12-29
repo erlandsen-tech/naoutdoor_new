@@ -31,6 +31,7 @@ export default async function SkiAndRecovery({
   setRequestLocale(locale);
 
   const t = await getTranslations({ locale, namespace: "ski" });
+  const tPractical = await getTranslations({ locale, namespace: "practical" });
 
   return (
     <div className="flex flex-1 flex-col">
@@ -87,7 +88,7 @@ export default async function SkiAndRecovery({
       </section>
 
       <section className="mx-auto w-full max-w-5xl px-4 pt-10 sm:px-6">
-        <div className="grid gap-4 md:grid-cols-2 md:gap-6">
+        <div className="grid gap-4 md:grid-cols-3 md:gap-6">
           <SubPageCard
             href="/ski-and-recovery/program"
             eyebrow={t("programCard.eyebrow")}
@@ -100,6 +101,13 @@ export default async function SkiAndRecovery({
             eyebrow={t("trailMapCard.eyebrow")}
             title={t("trailMapCard.title")}
             body={t("trailMapCard.body")}
+            openLabel={t("openCta")}
+          />
+          <SubPageCard
+            href="/practical"
+            eyebrow={tPractical("skiCard.title")}
+            title={tPractical("heroTitle")}
+            body={t("infoCard.body")}
             openLabel={t("openCta")}
           />
         </div>
