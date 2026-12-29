@@ -121,7 +121,7 @@ export default async function OpengraphImage() {
             fontWeight: 700,
           }}
         >
-          ─── NA Outdoor ───
+          NA Outdoor
         </div>
       </div>
     ),
