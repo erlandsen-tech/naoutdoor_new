@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { routing, type Locale } from "@/i18n/routing";
 
-const SITE_URL = "https://na-outdoor.org";
+const SITE_URL = "https://naoutdoor.org";
 
 // BCP-47 tags for hreflang (must match [locale]/layout.tsx)
 const BCP47: Record<Locale, string> = {

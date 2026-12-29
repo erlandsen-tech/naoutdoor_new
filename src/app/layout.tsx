@@ -32,7 +32,7 @@ export const viewport: Viewport = {
 // app/[locale]/layout.tsx's generateMetadata, which sets the title,
 // description, openGraph, and alternates.languages map.
 export const metadata: Metadata = {
-  metadataBase: new URL("https://na-outdoor.org"),
+  metadataBase: new URL("https://naoutdoor.org"),
   applicationName: "NA Outdoor",
   authors: [{ name: "NA Outdoor" }],
 };

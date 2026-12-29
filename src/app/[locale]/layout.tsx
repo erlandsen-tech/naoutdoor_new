@@ -6,7 +6,7 @@ import { routing, type Locale } from "@/i18n/routing";
 import Layout from "@/components/Layout";
 import HtmlLangSetter from "@/components/HtmlLangSetter";
 
-const SITE_URL = "https://na-outdoor.org";
+const SITE_URL = "https://naoutdoor.org";
 
 // BCP-47 locale tags used in hreflang and openGraph. Map internal ISO-639-1
 // codes to the region-qualified forms search engines prefer.
