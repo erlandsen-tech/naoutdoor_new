@@ -1,3 +1,4 @@
+import { ExternalLink } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, type Locale } from "@/i18n/routing";
@@ -7,7 +8,24 @@ import SubPageHeader from "@/components/SubPageHeader";
 import { BCP47, pageMetadata } from "@/lib/seo";
 
 const EMAIL = "mail@naoutdoor.org";
-const CHURCH = "Filadelfiakirken, Liavegen 7";
+
+function mapLink(label: string, coordinates: string) {
+  return (
+    <a
+      key="map"
+      href={`https://www.google.com/maps/search/?api=1&query=${coordinates}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="underline"
+    >
+      {label}
+      <ExternalLink className="ml-1 inline h-3.5 w-3.5" aria-hidden />
+    </a>
+  );
+}
+
+const CHURCH = mapLink("Filadelfiakirken, Liavegen 7", "61.313611,12.267475");
+const LUNCH_COORDINATES = "61.317032,12.217317";
 
 // This text mirrors the poster in public/sr-program-2027.png. Update the
 // schedule, the start date and the poster together each year.
@@ -65,7 +83,7 @@ export default async function Program({
         {
           time: "11:00",
           title: t("lunchMeeting"),
-          details: [t("lunchPlace"), theme("SPAD")],
+          details: [mapLink(t("lunchPlace"), LUNCH_COORDINATES), theme("SPAD")],
         },
       ],
     },
