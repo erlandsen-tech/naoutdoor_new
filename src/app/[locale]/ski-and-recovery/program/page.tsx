@@ -99,7 +99,7 @@ export default async function Program({
         time: "18:00",
         title: t("sauna"),
         details: [
-          "Trysil Elva Camping",
+          mapLink("Trysil Elva Camping", "61.3051277,12.2723204"),
           t("price"),
           <span key="booking">
             {t("booking")}{" "}
